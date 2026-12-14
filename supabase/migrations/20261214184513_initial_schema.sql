@@ -2,11 +2,9 @@
 -- INITIAL SCHEMA & CONNECTION VERIFICATION
 -- ==============================================================================
 
-CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
-
 -- Verification Table (as requested in Step 8)
 CREATE TABLE IF NOT EXISTS public.todos (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     title TEXT NOT NULL,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
 );
@@ -21,7 +19,7 @@ INSERT INTO public.todos (title) VALUES ('Singh Truck & Trailer Repair - Supabas
 
 -- Business Tables: Roadside Requests
 CREATE TABLE IF NOT EXISTS public.roadside_requests (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL,
     customer_name TEXT NOT NULL,
     phone_number TEXT NOT NULL,
@@ -44,7 +42,7 @@ CREATE TABLE IF NOT EXISTS public.roadside_requests (
 
 -- Business Tables: Fleet Inquiries
 CREATE TABLE IF NOT EXISTS public.fleet_inquiries (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL,
     company_name TEXT NOT NULL,
     contact_person TEXT NOT NULL,
@@ -60,7 +58,7 @@ CREATE TABLE IF NOT EXISTS public.fleet_inquiries (
 
 -- Business Tables: Contact Messages
 CREATE TABLE IF NOT EXISTS public.contact_messages (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL,
     name TEXT NOT NULL,
     phone TEXT NOT NULL,
