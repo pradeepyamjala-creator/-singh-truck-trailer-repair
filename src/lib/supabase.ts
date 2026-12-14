@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
-import type { RoadsideRequest, FleetInquiry, ContactMessage } from '@/types';
+import type { RoadsideRequest, FleetInquiry, ContactMessage, GalleryItem } from '@/types';
+import { GALLERY_ITEMS } from '@/lib/constants';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
@@ -19,6 +20,7 @@ export const supabase = isSupabaseConfigured
 const STORAGE_ROADSIDE_KEY = 'singh_roadside_requests_v1';
 const STORAGE_FLEET_KEY = 'singh_fleet_inquiries_v1';
 const STORAGE_CONTACT_KEY = 'singh_contact_messages_v1';
+const STORAGE_GALLERY_KEY = 'singh_gallery_images_v1';
 
 // Seed demo data for testing dashboard if local storage is empty
 const INITIAL_ROADSIDE_MOCKS: RoadsideRequest[] = [
@@ -119,7 +121,6 @@ export async function submitRoadsideRequest(
       return { success: true, id: inserted.id };
     }
 
-    // Local fallback
     const id = 'req_' + Math.random().toString(36).substring(2, 9);
     const newRecord: RoadsideRequest = {
       ...data,
@@ -152,7 +153,6 @@ export async function submitFleetInquiry(
       return { success: true, id: inserted.id };
     }
 
-    // Local fallback
     const id = 'fleet_' + Math.random().toString(36).substring(2, 9);
     const newRecord: FleetInquiry = {
       ...data,
@@ -185,7 +185,6 @@ export async function submitContactMessage(
       return { success: true, id: inserted.id };
     }
 
-    // Local fallback
     const id = 'msg_' + Math.random().toString(36).substring(2, 9);
     const newRecord: ContactMessage = {
       ...data,
@@ -238,7 +237,6 @@ export async function updateRoadsideRequest(
       return true;
     }
 
-    // Local fallback
     const current = getLocal<RoadsideRequest>(STORAGE_ROADSIDE_KEY, INITIAL_ROADSIDE_MOCKS);
     const updated = current.map(item => item.id === id ? { ...item, ...updates } : item);
     setLocal(STORAGE_ROADSIDE_KEY, updated);
@@ -291,6 +289,118 @@ export async function updateFleetInquiry(
     return true;
   } catch (err) {
     console.error('Error updating fleet inquiry:', err);
+    return false;
+  }
+}
+
+// 8. Fetch Gallery Images (Live from Supabase or Fallback)
+export async function fetchGalleryImages(): Promise<GalleryItem[]> {
+  try {
+    if (isSupabaseConfigured && supabase) {
+      const { data, error } = await supabase
+        .from('gallery_images')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (!error && data && data.length > 0) {
+        return data.map((item: any) => ({
+          id: item.id,
+          title: item.title,
+          category: item.category as any,
+          image: item.image_url,
+          description: item.description,
+        }));
+      }
+    }
+
+    return getLocal<GalleryItem>(STORAGE_GALLERY_KEY, GALLERY_ITEMS);
+  } catch (err) {
+    console.error('Error fetching gallery images:', err);
+    return getLocal<GalleryItem>(STORAGE_GALLERY_KEY, GALLERY_ITEMS);
+  }
+}
+
+// 9. Add New Gallery Image (Admin)
+export async function createGalleryImage(
+  item: Omit<GalleryItem, 'id'>
+): Promise<{ success: boolean; id?: string; error?: string }> {
+  try {
+    if (isSupabaseConfigured && supabase) {
+      const { data, error } = await supabase
+        .from('gallery_images')
+        .insert([{
+          title: item.title,
+          category: item.category,
+          image_url: item.image,
+          description: item.description,
+        }])
+        .select()
+        .single();
+
+      if (error) throw error;
+      return { success: true, id: data.id };
+    }
+
+    const id = 'img_' + Math.random().toString(36).substring(2, 9);
+    const newImage: GalleryItem = { ...item, id };
+    const current = getLocal<GalleryItem>(STORAGE_GALLERY_KEY, GALLERY_ITEMS);
+    setLocal(STORAGE_GALLERY_KEY, [newImage, ...current]);
+    return { success: true, id };
+  } catch (err: unknown) {
+    return { success: false, error: (err as Error)?.message || 'Failed to add image' };
+  }
+}
+
+// 10. Update Gallery Image (Admin)
+export async function updateGalleryImage(
+  id: string,
+  updates: Partial<Omit<GalleryItem, 'id'>>
+): Promise<boolean> {
+  try {
+    if (isSupabaseConfigured && supabase) {
+      const payload: any = {};
+      if (updates.title) payload.title = updates.title;
+      if (updates.category) payload.category = updates.category;
+      if (updates.image) payload.image_url = updates.image;
+      if (updates.description) payload.description = updates.description;
+
+      const { error } = await supabase
+        .from('gallery_images')
+        .update(payload)
+        .eq('id', id);
+
+      if (error) throw error;
+      return true;
+    }
+
+    const current = getLocal<GalleryItem>(STORAGE_GALLERY_KEY, GALLERY_ITEMS);
+    const updated = current.map(img => img.id === id ? { ...img, ...updates } : img);
+    setLocal(STORAGE_GALLERY_KEY, updated);
+    return true;
+  } catch (err) {
+    console.error('Error updating gallery image:', err);
+    return false;
+  }
+}
+
+// 11. Delete Gallery Image (Admin)
+export async function deleteGalleryImage(id: string): Promise<boolean> {
+  try {
+    if (isSupabaseConfigured && supabase) {
+      const { error } = await supabase
+        .from('gallery_images')
+        .delete()
+        .eq('id', id);
+
+      if (error) throw error;
+      return true;
+    }
+
+    const current = getLocal<GalleryItem>(STORAGE_GALLERY_KEY, GALLERY_ITEMS);
+    setLocal(STORAGE_GALLERY_KEY, current.filter(img => img.id !== id));
+    return true;
+  } catch (err) {
+    console.error('Error deleting gallery image:', err);
     return false;
   }
 }

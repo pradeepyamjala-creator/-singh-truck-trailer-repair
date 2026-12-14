@@ -10,16 +10,19 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          black: "#0B0F14",
-          navy: "#101D2E",
+          navy: "#0A111F",
+          navyLight: "#162238",
+          navyBorder: "#1E2E4A",
           red: "#D90429",
           redHover: "#B50320",
-          silver: "#C0C7D1",
-          white: "#FFFFFF",
-          amber: "#FFB000",
-          amberDark: "#D99400",
-          cardDark: "#141D2B",
-          borderDark: "#233348",
+          amber: "#D97706",
+          amberLight: "#F59E0B",
+          slateBg: "#F8FAFC",
+          slateCard: "#FFFFFF",
+          slateBorder: "#E2E8F0",
+          textDark: "#0F172A",
+          textMuted: "#475569",
+          silver: "#94A3B8",
         },
       },
       fontFamily: {

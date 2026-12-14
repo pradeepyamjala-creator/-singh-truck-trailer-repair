@@ -10,23 +10,23 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="bg-brand-black min-h-screen text-white py-16">
+    <div className="bg-slate-50 min-h-screen text-slate-900 py-16">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div className="border-b border-brand-borderDark pb-6">
-          <span className="text-xs font-bold text-brand-amber uppercase tracking-wider">
+        <div className="border-b-2 border-slate-200 pb-6">
+          <span className="text-xs font-bold text-brand-red uppercase tracking-wider font-mono">
             LEGAL NOTICE
           </span>
-          <h1 className="font-heading font-black text-3xl sm:text-4xl text-white uppercase tracking-tight mt-1">
+          <h1 className="font-heading font-black text-3xl sm:text-4xl text-slate-900 uppercase tracking-tight mt-1">
             TERMS AND CONDITIONS
           </h1>
-          <p className="text-xs text-gray-400 mt-2">
+          <p className="text-xs text-slate-500 mt-2 font-medium">
             Last Updated: December 2026 &bull; Subject to Business Owner Legal Review
           </p>
         </div>
 
-        <div className="prose prose-invert max-w-none space-y-6 text-sm text-gray-300 leading-relaxed">
+        <div className="bg-white border-2 border-slate-200 rounded-2xl p-6 sm:p-10 shadow-card space-y-6 text-sm text-slate-700 leading-relaxed font-medium">
           <section className="space-y-2">
-            <h2 className="font-heading font-bold text-xl text-white uppercase tracking-wider">
+            <h2 className="font-heading font-black text-xl text-slate-900 uppercase tracking-wider">
               1. Nature of Mobile Service
             </h2>
             <p>
@@ -35,7 +35,7 @@ export default function TermsPage() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="font-heading font-bold text-xl text-white uppercase tracking-wider">
+            <h2 className="font-heading font-black text-xl text-slate-900 uppercase tracking-wider">
               2. Service Dispatch &amp; Availability
             </h2>
             <p>
@@ -44,7 +44,7 @@ export default function TermsPage() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="font-heading font-bold text-xl text-white uppercase tracking-wider">
+            <h2 className="font-heading font-black text-xl text-slate-900 uppercase tracking-wider">
               3. Roadside Safety &amp; Site Accessibility
             </h2>
             <p>
@@ -53,7 +53,7 @@ export default function TermsPage() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="font-heading font-bold text-xl text-white uppercase tracking-wider">
+            <h2 className="font-heading font-black text-xl text-slate-900 uppercase tracking-wider">
               4. Payment &amp; Authorization
             </h2>
             <p>
@@ -62,11 +62,11 @@ export default function TermsPage() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="font-heading font-bold text-xl text-white uppercase tracking-wider">
+            <h2 className="font-heading font-black text-xl text-slate-900 uppercase tracking-wider">
               5. Governing Law
             </h2>
             <p>
-              These terms are governed by and construed in accordance with the laws of the State of Texas. For any questions regarding terms or dispatch agreements, please contact 469-929-4007.
+              These terms are governed by and construed in accordance with the laws of the State of Texas. For any questions regarding terms or dispatch agreements, please contact {BUSINESS_INFO.phoneDisplay}.
             </p>
           </section>
         </div>

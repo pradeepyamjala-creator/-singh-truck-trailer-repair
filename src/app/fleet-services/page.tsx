@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
 import {
   Phone,
   Truck,
@@ -71,18 +70,18 @@ export default function FleetServicesPage() {
   };
 
   return (
-    <div className="bg-brand-black min-h-screen text-white">
+    <div className="bg-slate-50 min-h-screen text-slate-900">
       {/* Header */}
-      <section className="py-16 bg-gradient-to-b from-brand-navy to-brand-black border-b border-brand-borderDark">
+      <section className="py-16 bg-brand-navy border-b border-brand-navyBorder text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-4">
-            <span className="text-xs font-bold text-brand-amber tracking-widest uppercase">
+            <span className="text-xs font-bold text-amber-400 tracking-widest uppercase">
               COMMERCIAL LOGISTICS &amp; CARRIERS
             </span>
             <h1 className="font-heading font-black text-4xl sm:text-5xl text-white uppercase tracking-tight">
               COMMERCIAL FLEET ROADSIDE SERVICES
             </h1>
-            <p className="text-base sm:text-lg text-gray-300 leading-relaxed">
+            <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-medium">
               Dependable mobile breakdown repair and tire support for trucking companies, logistics operators, freight carriers, and trailer fleets operating across North Texas.
             </p>
           </div>
@@ -92,15 +91,15 @@ export default function FleetServicesPage() {
       {/* Main Section */}
       <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* Urgent Callout for Dispatchers */}
-        <div className="p-8 rounded-2xl bg-brand-navy border-2 border-brand-red/60 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xl">
+        <div className="p-8 rounded-2xl bg-white border-2 border-slate-200 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-card">
           <div className="space-y-2 max-w-2xl">
-            <span className="text-xs font-mono font-bold text-brand-amber uppercase tracking-wider">
+            <span className="text-xs font-mono font-bold text-brand-red uppercase tracking-wider">
               Dispatcher Direct Line
             </span>
-            <h2 className="font-heading font-black text-2xl sm:text-3xl text-white uppercase tracking-wide">
+            <h2 className="font-heading font-black text-2xl sm:text-3xl text-slate-900 uppercase tracking-wide">
               HAVE A FLEET UNIT DISABLED RIGHT NOW?
             </h2>
-            <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
               If a tractor or trailer in your fleet is currently broken down on a DFW highway, call our direct line for immediate mobile dispatch assistance.
             </p>
           </div>
@@ -117,50 +116,50 @@ export default function FleetServicesPage() {
         {/* Benefits for Fleet Operators */}
         <div className="space-y-8">
           <div className="text-center max-w-3xl mx-auto space-y-2">
-            <span className="text-xs font-bold text-brand-amber uppercase tracking-wider">
+            <span className="text-xs font-bold text-brand-red uppercase tracking-wider font-mono">
               OPERATIONAL ADVANTAGE
             </span>
-            <h2 className="font-heading font-black text-3xl text-white uppercase tracking-wide">
+            <h2 className="font-heading font-black text-3xl text-slate-900 uppercase tracking-wide">
               HOW WE SUPPORT YOUR FLEET OPERATIONS
             </h2>
-            <p className="text-xs sm:text-sm text-gray-400">
+            <p className="text-xs sm:text-sm text-slate-600 font-medium">
               Commercial fleets depend on uptime and consistent driver support.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-6 rounded-2xl bg-brand-navy/60 border border-brand-borderDark space-y-3">
-              <div className="w-12 h-12 rounded-xl bg-brand-black border border-brand-borderDark flex items-center justify-center text-brand-amber">
+            <div className="p-6 rounded-2xl bg-white border-2 border-slate-200 space-y-3 shadow-card hover:border-brand-navy transition-all">
+              <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-300 flex items-center justify-center text-amber-600">
                 <Clock className="w-6 h-6" />
               </div>
-              <h3 className="font-heading font-bold text-lg text-white uppercase tracking-wide">
+              <h3 className="font-heading font-bold text-lg text-slate-900 uppercase tracking-wide">
                 Minimizing Driver &amp; Load Downtime
               </h3>
-              <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
                 We bring commercial tools, brake parts, air fittings, and heavy-duty tires directly to your equipment, preventing hours lost in shop waiting queues.
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-brand-navy/60 border border-brand-borderDark space-y-3">
-              <div className="w-12 h-12 rounded-xl bg-brand-black border border-brand-borderDark flex items-center justify-center text-brand-red">
+            <div className="p-6 rounded-2xl bg-white border-2 border-slate-200 space-y-3 shadow-card hover:border-brand-navy transition-all">
+              <div className="w-12 h-12 rounded-xl bg-red-50 border border-red-300 flex items-center justify-center text-brand-red">
                 <Truck className="w-6 h-6" />
               </div>
-              <h3 className="font-heading font-bold text-lg text-white uppercase tracking-wide">
+              <h3 className="font-heading font-bold text-lg text-slate-900 uppercase tracking-wide">
                 Eliminate Heavy Towing Costs
               </h3>
-              <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
                 Towing a Class 8 tractor-trailer can cost thousands before repairs even begin. Our mobile mechanics resolve issues right on the road or yard.
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-brand-navy/60 border border-brand-borderDark space-y-3">
-              <div className="w-12 h-12 rounded-xl bg-brand-black border border-brand-borderDark flex items-center justify-center text-green-400">
+            <div className="p-6 rounded-2xl bg-white border-2 border-slate-200 space-y-3 shadow-card hover:border-brand-navy transition-all">
+              <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-300 flex items-center justify-center text-emerald-600">
                 <ShieldCheck className="w-6 h-6" />
               </div>
-              <h3 className="font-heading font-bold text-lg text-white uppercase tracking-wide">
+              <h3 className="font-heading font-bold text-lg text-slate-900 uppercase tracking-wide">
                 Clear Communication for Dispatch
               </h3>
-              <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
                 We keep dispatchers and fleet managers informed with direct updates, accurate diagnoses, and clear descriptions of completed repairs.
               </p>
             </div>
@@ -170,20 +169,20 @@ export default function FleetServicesPage() {
         {/* Fleet Inquiry Form */}
         <div className="max-w-3xl mx-auto">
           {submitted ? (
-            <div className="bg-brand-navy border-2 border-green-500/80 p-8 rounded-2xl text-center space-y-4">
-              <div className="w-16 h-16 bg-green-500/20 text-green-400 rounded-full flex items-center justify-center mx-auto border border-green-500">
+            <div className="bg-white border-2 border-emerald-500 p-8 rounded-2xl text-center space-y-4 shadow-card">
+              <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto border-2 border-emerald-500">
                 <CheckCircle2 className="w-10 h-10" />
               </div>
-              <h3 className="font-heading font-black text-2xl text-white uppercase tracking-wider">
+              <h3 className="font-heading font-black text-2xl text-slate-900 uppercase tracking-wider">
                 FLEET INQUIRY SUBMITTED
               </h3>
-              <p className="text-sm text-gray-300 leading-relaxed">
+              <p className="text-sm text-slate-600 leading-relaxed font-medium">
                 Thank you for reaching out. We have received your fleet service details and will contact your representative to discuss ongoing mobile support.
               </p>
               <div className="pt-2">
                 <button
                   onClick={() => setSubmitted(false)}
-                  className="px-6 py-2.5 rounded-xl bg-brand-black border border-brand-borderDark text-sm text-gray-300 hover:text-white"
+                  className="px-6 py-2.5 rounded-xl bg-slate-100 border border-slate-300 text-sm text-slate-800 font-bold hover:bg-slate-200"
                 >
                   Submit Another Inquiry
                 </button>
@@ -192,28 +191,28 @@ export default function FleetServicesPage() {
           ) : (
             <form
               onSubmit={handleSubmit}
-              className="bg-brand-navy/70 border border-brand-borderDark p-6 sm:p-10 rounded-2xl shadow-2xl space-y-6"
+              className="bg-white border-2 border-slate-200 p-6 sm:p-10 rounded-2xl shadow-card space-y-6 text-slate-900"
             >
-              <div className="border-b border-brand-borderDark pb-3">
-                <h3 className="font-heading font-black text-2xl text-white uppercase tracking-wide flex items-center gap-2">
-                  <FileText className="w-6 h-6 text-brand-amber" />
+              <div className="border-b-2 border-slate-100 pb-3">
+                <h3 className="font-heading font-black text-2xl text-slate-900 uppercase tracking-wide flex items-center gap-2">
+                  <FileText className="w-6 h-6 text-brand-red" />
                   Fleet Service Inquiry Form
                 </h3>
-                <p className="text-xs text-gray-400 mt-1">
+                <p className="text-xs text-slate-500 mt-1 font-medium">
                   Connect with our team to discuss commercial fleet roadside support in North Texas.
                 </p>
               </div>
 
               {errorMsg && (
-                <div className="p-3 bg-brand-red/20 border border-brand-red text-red-200 rounded-lg text-xs flex items-center gap-2">
-                  <AlertTriangle className="w-4 h-4 shrink-0" />
+                <div className="p-3 bg-red-50 border border-red-300 text-red-700 rounded-lg text-xs flex items-center gap-2 font-bold">
+                  <AlertTriangle className="w-4 h-4 shrink-0 text-red-600" />
                   <span>{errorMsg}</span>
                 </div>
               )}
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
                     Company Name *
                   </label>
                   <input
@@ -222,12 +221,12 @@ export default function FleetServicesPage() {
                     placeholder="e.g. Apex Freight Logistics LLC"
                     value={formData.company_name}
                     onChange={(e) => setFormData({ ...formData, company_name: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl bg-brand-black border border-brand-borderDark focus:border-brand-amber text-white text-sm outline-none placeholder:text-gray-500"
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border-2 border-slate-200 focus:border-brand-navy focus:bg-white text-slate-900 text-sm font-medium outline-none transition-all placeholder:text-slate-400"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
                     Contact Person / Title *
                   </label>
                   <input
@@ -236,12 +235,12 @@ export default function FleetServicesPage() {
                     placeholder="e.g. David Vance, Safety Director"
                     value={formData.contact_person}
                     onChange={(e) => setFormData({ ...formData, contact_person: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl bg-brand-black border border-brand-borderDark focus:border-brand-amber text-white text-sm outline-none placeholder:text-gray-500"
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border-2 border-slate-200 focus:border-brand-navy focus:bg-white text-slate-900 text-sm font-medium outline-none transition-all placeholder:text-slate-400"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
                     Phone Number *
                   </label>
                   <input
@@ -250,12 +249,12 @@ export default function FleetServicesPage() {
                     placeholder="e.g. 469-555-0199"
                     value={formData.phone_number}
                     onChange={(e) => setFormData({ ...formData, phone_number: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl bg-brand-black border border-brand-borderDark focus:border-brand-amber text-white text-sm outline-none placeholder:text-gray-500"
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border-2 border-slate-200 focus:border-brand-navy focus:bg-white text-slate-900 text-sm font-medium outline-none transition-all placeholder:text-slate-400"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
                     Email Address *
                   </label>
                   <input
@@ -264,18 +263,18 @@ export default function FleetServicesPage() {
                     placeholder="e.g. dispatch@apexfreight.com"
                     value={formData.email_address}
                     onChange={(e) => setFormData({ ...formData, email_address: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl bg-brand-black border border-brand-borderDark focus:border-brand-amber text-white text-sm outline-none placeholder:text-gray-500"
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border-2 border-slate-200 focus:border-brand-navy focus:bg-white text-slate-900 text-sm font-medium outline-none transition-all placeholder:text-slate-400"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
                     Approximate Fleet Size
                   </label>
                   <select
                     value={formData.fleet_size}
                     onChange={(e) => setFormData({ ...formData, fleet_size: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl bg-brand-black border border-brand-borderDark focus:border-brand-amber text-white text-sm outline-none"
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border-2 border-slate-200 focus:border-brand-navy focus:bg-white text-slate-900 text-sm font-bold outline-none transition-all"
                   >
                     <option value="1-4 Trucks (Owner-Operator / Micro)">1-4 Trucks (Owner-Operator / Micro)</option>
                     <option value="5-15 Trucks">5-15 Trucks</option>
@@ -285,7 +284,7 @@ export default function FleetServicesPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
                     Vehicle Types
                   </label>
                   <input
@@ -293,12 +292,12 @@ export default function FleetServicesPage() {
                     placeholder="e.g. Cascadia sleepers, Day cabs, Reefers"
                     value={formData.vehicle_types}
                     onChange={(e) => setFormData({ ...formData, vehicle_types: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl bg-brand-black border border-brand-borderDark focus:border-brand-amber text-white text-sm outline-none placeholder:text-gray-500"
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border-2 border-slate-200 focus:border-brand-navy focus:bg-white text-slate-900 text-sm font-medium outline-none transition-all placeholder:text-slate-400"
                   />
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">
+                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
                     Services Commonly Needed
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -309,10 +308,10 @@ export default function FleetServicesPage() {
                           key={s.id}
                           type="button"
                           onClick={() => toggleService(s.title)}
-                          className={`p-3 rounded-xl border text-xs font-semibold text-left flex items-center justify-between transition-colors ${
+                          className={`p-3 rounded-xl border-2 text-xs font-bold text-left flex items-center justify-between transition-all ${
                             selected
-                              ? 'bg-brand-red/20 border-brand-red text-white'
-                              : 'bg-brand-black border-brand-borderDark text-gray-300 hover:border-gray-500'
+                              ? 'bg-red-50 border-brand-red text-brand-red shadow-sm'
+                              : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-slate-400'
                           }`}
                         >
                           <span>{s.title}</span>
@@ -324,7 +323,7 @@ export default function FleetServicesPage() {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
                     Additional Fleet Notes or Primary Corridors
                   </label>
                   <textarea
@@ -334,7 +333,7 @@ export default function FleetServicesPage() {
                     onChange={(e) =>
                       setFormData({ ...formData, additional_requirements: e.target.value })
                     }
-                    className="w-full px-4 py-3 rounded-xl bg-brand-black border border-brand-borderDark focus:border-brand-amber text-white text-sm outline-none placeholder:text-gray-500"
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border-2 border-slate-200 focus:border-brand-navy focus:bg-white text-slate-900 text-sm font-medium outline-none transition-all placeholder:text-slate-400"
                   />
                 </div>
               </div>
