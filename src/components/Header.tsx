@@ -1,174 +1,64 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Phone, Menu, X, Wrench, MapPin, Clock } from 'lucide-react';
+import { Phone, Menu, X, MapPin } from 'lucide-react';
 import { BUSINESS_INFO } from '@/lib/constants';
 
 const NAV_LINKS = [
-  { href: '/', label: 'Home' },
-  { href: '/services', label: 'Our Services' },
-  { href: '/roadside-assistance', label: 'Roadside Assistance' },
+  { href: '/services', label: 'Services' },
   { href: '/service-areas', label: 'Service Areas' },
-  { href: '/fleet-services', label: 'Fleet Services' },
+  { href: '/fleet-services', label: 'Fleet' },
+  { href: '/faqs', label: 'FAQs' },
+  { href: '/contact', label: 'Contact' },
+];
+const MOBILE_LINKS = [
+  { href: '/', label: 'Home' },
+  ...NAV_LINKS,
+  { href: '/roadside-assistance', label: 'Request Roadside Assistance' },
   { href: '/about', label: 'About Us' },
   { href: '/gallery', label: 'Gallery' },
-  { href: '/faqs', label: 'FAQs' },
-  { href: '/contact', label: 'Contact Us' },
+  { href: '/admin', label: 'Staff Portal' },
 ];
 
 export default function Header() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
   const pathname = usePathname();
-
   return (
-    <header className="sticky top-0 z-50 w-full bg-brand-navy shadow-lg border-b border-brand-navyBorder">
-      {/* Top emergency dispatch utility bar */}
-      <div className="bg-brand-navyLight border-b border-brand-navyBorder py-2 px-4 text-xs font-medium text-slate-300">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-4">
-            <span className="flex items-center gap-1.5 text-amber-400 font-bold tracking-wide">
-              <span className="inline-block w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse" />
-              24/7 Mobile Roadside Assistance
-            </span>
-            <span className="hidden sm:flex items-center gap-1 text-slate-200">
-              <MapPin className="w-3.5 h-3.5 text-brand-red" />
-              Dallas–Fort Worth &amp; North Texas Corridors
-            </span>
-          </div>
-
-          <div className="flex items-center gap-4">
-            <span className="hidden md:inline text-slate-200 font-medium">
-              Commercial Heavy-Duty Truck &amp; Semi-Trailer Specialists
-            </span>
-            <Link
-              href="/admin"
-              className="text-xs text-amber-300 hover:text-white transition-colors font-semibold"
-            >
-              Staff Portal &rarr;
-            </Link>
-          </div>
+    <header className="sticky top-0 z-50 bg-brand-navy text-white shadow-lg">
+      <div className="bg-brand-navyLight border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center gap-3 py-2 text-xs">
+          <span className="text-amber-300 font-semibold">24/7 Roadside Assistance</span>
+          <span className="hidden sm:flex items-center gap-1 text-slate-300"><MapPin className="w-3.5 h-3.5" /> Dallas–Fort Worth &amp; North Texas</span>
         </div>
       </div>
-
-      {/* Main navigation */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          {/* Logo badge and branding */}
-          <Link href="/" className="flex items-center gap-3.5 group">
-            <div className="relative w-12 h-12 md:w-14 md:h-14 rounded-full overflow-hidden border-2 border-white/60 group-hover:border-brand-red transition-all shadow-md bg-white shrink-0 p-0.5">
-              <Image
-                src="/logo-badge.png"
-                alt="Singh Truck & Trailer Repair Badge"
-                fill
-                className="object-contain"
-                priority
-              />
-            </div>
-            <div className="flex flex-col">
-              <span className="font-heading font-black text-xl md:text-2xl tracking-wide text-white uppercase group-hover:text-amber-400 transition-colors leading-none">
-                SINGH TRUCK &amp; TRAILER
-              </span>
-              <span className="text-[11px] md:text-xs font-bold text-amber-400 tracking-widest uppercase mt-1">
-                MOBILE REPAIR &bull; DFW 24/7
-              </span>
-            </div>
-          </Link>
-
-          {/* Desktop Nav Links */}
-          <nav className="hidden xl:flex items-center gap-1">
-            {NAV_LINKS.map((link) => {
-              const isActive = pathname === link.href;
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`px-3.5 py-2 rounded-lg text-sm font-bold tracking-wide transition-all ${
-                    isActive
-                      ? 'text-amber-400 bg-brand-navyLight border border-brand-navyBorder'
-                      : 'text-white hover:text-amber-300 hover:bg-brand-navyLight/70'
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-          </nav>
-
-          {/* Emergency Call Button */}
-          <div className="hidden lg:flex items-center gap-3">
-            <a
-              href={`tel:${BUSINESS_INFO.phoneRaw}`}
-              className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-brand-red hover:bg-brand-redHover text-white font-heading font-black text-base tracking-wider transition-all shadow-lg glow-red uppercase active:scale-95"
-            >
-              <Phone className="w-5 h-5 animate-bounce" />
-              <span>CALL: {BUSINESS_INFO.phoneDisplay}</span>
-            </a>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[74px] flex items-center justify-between gap-3">
+        <Link href="/" onClick={() => setOpen(false)} className="flex items-center gap-2.5 min-w-0 shrink-0" aria-label="Singh Truck and Trailer Repair home">
+          <div className="relative w-11 h-11 sm:w-12 sm:h-12 shrink-0">
+            <Image src="/logo-badge.png" alt="" fill priority sizes="48px" className="object-contain" />
           </div>
-
-          {/* Mobile hamburger button */}
-          <div className="flex items-center gap-2 xl:hidden">
-            <a
-              href={`tel:${BUSINESS_INFO.phoneRaw}`}
-              className="inline-flex items-center justify-center p-2.5 rounded-xl bg-brand-red text-white sm:hidden shadow-md"
-              aria-label="Call Emergency Service"
-            >
-              <Phone className="w-5 h-5" />
-            </a>
-
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2.5 rounded-xl text-white hover:bg-brand-navyLight border border-brand-navyBorder transition-colors"
-              aria-label="Toggle Navigation Menu"
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
+          <div className="leading-none">
+            <span className="block font-heading font-bold text-lg sm:text-xl uppercase text-white">Singh</span>
+            <span className="block text-[10px] sm:text-xs font-semibold text-amber-300 uppercase mt-1">Truck &amp; Trailer Repair</span>
           </div>
+        </Link>
+        <nav aria-label="Main navigation" className="hidden xl:flex items-center gap-1">
+          {NAV_LINKS.map(link => (
+            <Link key={link.href} href={link.href} aria-current={pathname === link.href ? 'page' : undefined} className={`px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors ${pathname === link.href ? 'bg-brand-navyLight text-amber-300' : 'text-white hover:text-amber-300'}`}>{link.label}</Link>
+          ))}
+        </nav>
+        <div className="flex items-center gap-2 shrink-0">
+          <a href={`tel:${BUSINESS_INFO.phoneRaw}`} className="inline-flex items-center gap-2 justify-center bg-brand-red hover:bg-brand-redHover rounded-lg px-3 py-3 sm:px-4 font-bold text-white whitespace-nowrap" aria-label={`Call dispatch at ${BUSINESS_INFO.phoneDisplay}`}>
+            <Phone className="w-5 h-5 shrink-0" /><span className="hidden sm:inline">{BUSINESS_INFO.phoneDisplay}</span>
+          </a>
+          <button type="button" onClick={() => setOpen(!open)} className="xl:hidden border border-white/20 p-2.5 rounded-lg" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="mobile-nav">{open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}</button>
         </div>
       </div>
-
-      {/* Mobile dropdown menu */}
-      {mobileMenuOpen && (
-        <div className="xl:hidden bg-brand-navy border-b border-brand-navyBorder px-4 pt-3 pb-6 space-y-1.5 shadow-2xl">
-          {NAV_LINKS.map((link) => {
-            const isActive = pathname === link.href;
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`block px-4 py-3 rounded-lg text-base font-bold transition-colors ${
-                  isActive
-                    ? 'text-amber-400 bg-brand-navyLight border border-brand-navyBorder'
-                    : 'text-white hover:bg-brand-navyLight/60'
-                }`}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
-
-          <div className="pt-4 border-t border-brand-navyBorder flex flex-col gap-2.5">
-            <a
-              href={`tel:${BUSINESS_INFO.phoneRaw}`}
-              className="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl bg-brand-red text-white font-heading font-black text-lg tracking-wider uppercase shadow-md glow-red"
-            >
-              <Phone className="w-5 h-5" />
-              CALL NOW: {BUSINESS_INFO.phoneDisplay}
-            </a>
-            <Link
-              href="/roadside-assistance"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl bg-brand-navyLight border-2 border-amber-400 text-amber-400 font-bold text-center tracking-wide uppercase hover:bg-amber-400 hover:text-black transition-all"
-            >
-              <Wrench className="w-5 h-5" />
-              Request Roadside Assistance
-            </Link>
-          </div>
-        </div>
-      )}
+      {open && <nav id="mobile-nav" aria-label="Mobile navigation" className="xl:hidden bg-brand-navyLight max-h-[65vh] overflow-y-auto p-4 border-t border-white/10">
+        {MOBILE_LINKS.map(link => <Link key={link.href} href={link.href} onClick={() => setOpen(false)} aria-current={pathname === link.href ? 'page' : undefined} className={`block px-4 py-3 rounded-lg text-sm font-semibold ${pathname === link.href ? 'text-amber-300 bg-brand-navy' : 'text-white hover:bg-brand-navy'}`}>{link.label}</Link>)}
+      </nav>}
     </header>
   );
 }
