@@ -113,7 +113,7 @@ export default function AboutPage() {
               </div>
               <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
                 <span className="text-[10px] text-slate-500 font-mono uppercase block font-semibold">Operating</span>
-                <span className="text-xs font-bold text-slate-900">24/7 Roadside</span>
+                <span className="text-xs font-bold text-slate-900">8 AM–10 PM Daily</span>
               </div>
             </div>
           </div>
