@@ -4,6 +4,7 @@ import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import MobileBottomBar from '@/components/MobileBottomBar';
+import AnalyticsEvents from '@/components/AnalyticsEvents';
 import { BUSINESS_INFO } from '@/lib/constants';
 
 const inter = Inter({
@@ -168,12 +169,25 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${oswald.variable} scroll-smooth`}>
       <head>
+        <script id="google-tag-manager" dangerouslySetInnerHTML={{ __html: `
+          (function(w,d,s,l,i){
+            if (/^\\/admin(?:\\/|$)/.test(w.location.pathname)) return;
+            w[l]=w[l]||[];
+            function gtag(){w[l].push(arguments);}
+            gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+            w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js',page_location:w.location.origin+w.location.pathname,page_path:w.location.pathname});
+            var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+            j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+            f.parentNode.insertBefore(j,f);
+          })(window,document,'script','dataLayer','GTM-PMPDV525');
+        ` }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
       <body className="min-h-screen flex flex-col bg-brand-black text-white pb-20 lg:pb-0">
+        <AnalyticsEvents />
         <Header />
         <main className="flex-grow">{children}</main>
         <Footer />
