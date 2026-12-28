@@ -6,6 +6,10 @@ export const BUSINESS_INFO = {
   name: "Singh Truck & Trailer Repair",
   legalName: "Singh Truck & Trailer Repair",
   phoneDisplay: "469-929-4007",
+  email: "singhtrucksrepair@gmail.com",
+  serviceBase: "Parker, Texas 75002",
+  serviceRadiusMiles: 30,
+  coverageLabel: "30-mile radius of Parker, TX",
   phoneRaw: "+14699294007",
   smsRaw: "+14699294007",
   domain: new URL(siteUrl).hostname,
@@ -15,7 +19,7 @@ export const BUSINESS_INFO = {
   businessType: "Mobile Heavy-Duty Commercial Vehicle Repair",
   primarySlogan: "Keeping Your Truck on the Road",
   secondarySlogan: "Heavy-Duty Repairs. Wherever You Need Us.",
-  targetMarket: "Dallas–Fort Worth & Surrounding North Texas Corridors",
+  targetMarket: "Parker, TX and nearby North Texas communities within a 30-mile radius",
   introText: "Singh Truck & Trailer Repair specializes in mobile roadside assistance and heavy-duty truck and trailer repairs. We serve truck drivers, owner-operators, and commercial fleets with tire services, brake repairs, air system repairs, electrical repairs, and emergency breakdown assistance. Our goal is to provide dependable mobile repair services, minimize vehicle downtime, and help customers get back on the road safely."
 };
 
@@ -25,7 +29,7 @@ export const CONFIRMED_SERVICES: ServiceCategory[] = [
     title: "Commercial Tire Services",
     shortDesc: "Fast roadside tire replacement, new and used commercial tires, and complete heavy-duty truck and trailer tire assistance.",
     iconName: "Disc",
-    image: "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=800&q=80",
+    image: "/service-photos/tire.webp",
     items: [
       "New commercial truck tires",
       "Used commercial truck tires",
@@ -45,7 +49,7 @@ export const CONFIRMED_SERVICES: ServiceCategory[] = [
     title: "Brake System Repairs",
     shortDesc: "Complete semi-truck and trailer brake service, chamber replacements, brake drum repairs, and system diagnosis.",
     iconName: "ShieldAlert",
-    image: "https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=800&q=80",
+    image: "/service-photos/brakes.webp",
     items: [
       "Truck brake repairs",
       "Trailer brake repairs",
@@ -64,7 +68,7 @@ export const CONFIRMED_SERVICES: ServiceCategory[] = [
     title: "Air Suspension & Air System Repairs",
     shortDesc: "Emergency mobile air leak diagnosis, air spring & airbag replacements, air line repairs, and air dryer service.",
     iconName: "Wind",
-    image: "https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=800&q=80",
+    image: "/service-photos/air.webp",
     items: [
       "Airbag and air spring repairs",
       "Air spring replacement",
@@ -84,7 +88,7 @@ export const CONFIRMED_SERVICES: ServiceCategory[] = [
     title: "Electrical System & Jump-Starts",
     shortDesc: "Heavy-duty truck jump-starts, battery testing and roadside replacement, alternator and starter diagnosis.",
     iconName: "Zap",
-    image: "https://images.unsplash.com/photo-1508962914676-134849a727f0?auto=format&fit=crop&w=800&q=80",
+    image: "/service-photos/electrical.webp",
     items: [
       "Alternator repairs and replacement",
       "Battery repairs and replacement",
@@ -101,9 +105,9 @@ export const CONFIRMED_SERVICES: ServiceCategory[] = [
   {
     id: "mobile-roadside-assistance",
     title: "Mobile Roadside Assistance",
-    shortDesc: "Rapid dispatch to highways, rest areas, and distribution docks across North Texas for commercial semi-trucks & trailers.",
+    shortDesc: "Mobile dispatch to safe highways, rest areas and distribution docks within 30 miles of Parker, TX, subject to availability.",
     iconName: "Truck",
-    image: "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=800&q=80",
+    image: "/service-photos/roadside.webp",
     items: [
       "Emergency truck repair",
       "Mobile semi-truck repair",
@@ -121,39 +125,44 @@ export const CONFIRMED_SERVICES: ServiceCategory[] = [
 ];
 
 export const SERVICE_AREAS = [
-  { city: "Dallas", state: "TX", region: "Dallas County", majorCorridors: ["I-35E", "I-30", "I-45", "I-20", "Loop 12"] },
-  { city: "Fort Worth", state: "TX", region: "Tarrant County", majorCorridors: ["I-35W", "I-30", "I-820", "US-287"] },
-  { city: "Denton", state: "TX", region: "Denton County", majorCorridors: ["I-35", "I-35E", "I-35W", "US-380"] },
-  { city: "Irving", state: "TX", region: "Dallas County", majorCorridors: ["SH-183", "SH-114", "Loop 12", "I-635"] },
-  { city: "Arlington", state: "TX", region: "Tarrant County", majorCorridors: ["I-30", "I-20", "SH-360"] },
-  { city: "Grand Prairie", state: "TX", region: "Dallas/Tarrant", majorCorridors: ["I-30", "I-20", "SH-161"] },
-  { city: "Lewisville", state: "TX", region: "Denton County", majorCorridors: ["I-35E", "SH-121"] },
-  { city: "Carrollton", state: "TX", region: "Dallas/Denton", majorCorridors: ["I-35E", "President George Bush Turnpike"] },
-  { city: "Farmers Branch", state: "TX", region: "Dallas County", majorCorridors: ["I-35E", "I-635"] },
-  { city: "Grapevine", state: "TX", region: "Tarrant County", majorCorridors: ["SH-114", "SH-121", "SH-26"] },
-  { city: "Coppell", state: "TX", region: "Dallas County", majorCorridors: ["SH-121", "I-635", "Belt Line Rd"] },
-  { city: "Frisco", state: "TX", region: "Collin/Denton", majorCorridors: ["DNT", "US-380", "SH-121"] },
-  { city: "Plano", state: "TX", region: "Collin County", majorCorridors: ["US-75", "US-380", "PGBT"] },
-  { city: "McKinney", state: "TX", region: "Collin County", majorCorridors: ["US-75", "US-380", "SH-121"] },
-  { city: "Richardson", state: "TX", region: "Dallas/Collin", majorCorridors: ["US-75", "PGBT"] },
-  { city: "Garland", state: "TX", region: "Dallas County", majorCorridors: ["I-635", "SH-78"] },
-  { city: "Mesquite", state: "TX", region: "Dallas County", majorCorridors: ["I-635", "I-30", "I-20", "US-80"] },
-  { city: "Hutchins", state: "TX", region: "Dallas County", majorCorridors: ["I-45", "I-20", "Wintergreen Rd Logistics"] },
-  { city: "Wilmer", state: "TX", region: "Dallas County", majorCorridors: ["I-45", "Logistics Hub Corridors"] },
-  { city: "Lancaster", state: "TX", region: "Dallas County", majorCorridors: ["I-35E", "I-20"] }
+  {"city":"Parker","state":"TX","region":"Collin County","majorCorridors":["FM-2514","FM-2551"]},
+  {"city":"Allen","state":"TX","region":"Collin County","majorCorridors":["US-75","SH-121"]},
+  {"city":"Plano","state":"TX","region":"Collin County","majorCorridors":["US-75","PGBT","DNT"]},
+  {"city":"Lucas","state":"TX","region":"Collin County","majorCorridors":["FM-1378","FM-3286"]},
+  {"city":"Murphy","state":"TX","region":"Collin County","majorCorridors":["FM-544","FM-2551"]},
+  {"city":"Wylie","state":"TX","region":"Collin County","majorCorridors":["SH-78","FM-544"]},
+  {"city":"Fairview","state":"TX","region":"Collin County","majorCorridors":["US-75","SH-5"]},
+  {"city":"McKinney","state":"TX","region":"Collin County","majorCorridors":["US-75","US-380","SH-121"]},
+  {"city":"Sachse","state":"TX","region":"Dallas/Collin County","majorCorridors":["SH-78","PGBT"]},
+  {"city":"Richardson","state":"TX","region":"Dallas/Collin County","majorCorridors":["US-75","PGBT"]},
+  {"city":"Garland","state":"TX","region":"Dallas County","majorCorridors":["I-635","SH-78","PGBT"]},
+  {"city":"Rowlett","state":"TX","region":"Dallas/Rockwall County","majorCorridors":["I-30","PGBT","SH-66"]},
+  {"city":"Frisco","state":"TX","region":"Collin/Denton County","majorCorridors":["DNT","SH-121","US-380"]},
+  {"city":"Princeton","state":"TX","region":"Collin County","majorCorridors":["US-380"]},
+  {"city":"Lavon","state":"TX","region":"Collin County","majorCorridors":["SH-78","SH-205"]},
+  {"city":"Rockwall","state":"TX","region":"Rockwall County","majorCorridors":["I-30","SH-205"]},
+  {"city":"Prosper","state":"TX","region":"Collin/Denton County","majorCorridors":["US-380","DNT"]},
+  {"city":"Addison","state":"TX","region":"Dallas County","majorCorridors":["DNT","Belt Line Rd"]},
+  {"city":"The Colony","state":"TX","region":"Denton County","majorCorridors":["SH-121"]},
+  {"city":"Carrollton","state":"TX","region":"Dallas/Denton County","majorCorridors":["I-35E","PGBT"]},
+  {"city":"Dallas","state":"TX","region":"Dallas County","majorCorridors":["US-75","I-635","I-30"]},
+  {"city":"Mesquite","state":"TX","region":"Dallas County","majorCorridors":["I-635","I-30","US-80"]},
+  {"city":"Lewisville","state":"TX","region":"Denton County","majorCorridors":["I-35E","SH-121"]},
+  {"city":"Little Elm","state":"TX","region":"Denton County","majorCorridors":["FM-720","US-380"]},
+  {"city":"Fate","state":"TX","region":"Rockwall County","majorCorridors":["I-30","SH-66"]}
 ];
 
 export const HIGHWAY_CORRIDORS = [
-  { name: "Interstate 35", code: "I-35", description: "Primary NAFTA freight trunk connecting North Texas north to Oklahoma." },
-  { name: "Interstate 35E", code: "I-35E", description: "Major commercial truck route through Denton, Carrollton, Dallas, and south DFW." },
-  { name: "Interstate 35W", code: "I-35W", description: "Freight artery serving Fort Worth, Alliance freight logistics hub, and Denton." },
-  { name: "Interstate 20", code: "I-20", description: "Major east-west interstate spanning Arlington, Grand Prairie, Dallas, and southern distribution hubs." },
-  { name: "Interstate 30", code: "I-30", description: "Crucial commercial corridor connecting Fort Worth, Arlington, Dallas, and Mesquite." },
-  { name: "Interstate 45", code: "I-45", description: "Key shipping corridor south toward Houston, serving major logistics centers in Hutchins and Wilmer." },
-  { name: "Interstate 635", code: "I-635 (LBJ)", description: "Heavy commercial loop across northern and eastern Dallas County." },
-  { name: "Interstate 820", code: "I-820", description: "High-volume loop connecting Fort Worth warehousing and regional logistics lanes." },
-  { name: "US Highway 75", code: "US-75", description: "North-south corridor through Richardson, Plano, Allen, and McKinney." },
-  { name: "US Highway 380", code: "US-380", description: "Heavy cross-county route spanning Denton, Frisco, and McKinney." }
+  {"name":"US Highway 75","code":"US-75","description":"Commercial corridor through Allen, Plano and McKinney."},
+  {"name":"State Highway 121 / Sam Rayburn Tollway","code":"SH-121","description":"Freight corridors near Allen, McKinney, Plano and Frisco."},
+  {"name":"President George Bush Turnpike","code":"PGBT","description":"Eastern and northern Dallas County logistics routes."},
+  {"name":"Interstate 635","code":"I-635","description":"Commercial routes through North and East Dallas County."},
+  {"name":"Interstate 30","code":"I-30","description":"Eastern Dallas, Rowlett and Rockwall routes."},
+  {"name":"US Highway 380","code":"US-380","description":"McKinney, Princeton and surrounding North Texas freight traffic."},
+  {"name":"Dallas North Tollway","code":"DNT","description":"Plano, Frisco and nearby logistics hubs."},
+  {"name":"State Highway 78","code":"SH-78","description":"Garland, Sachse, Wylie and Lavon routes."},
+  {"name":"Interstate 35E","code":"I-35E","description":"Carrollton, Lewisville and Dallas segments within the radius."},
+  {"name":"US Highway 80","code":"US-80","description":"Mesquite and eastern Dallas County segments within coverage."}
 ];
 
 export const FAQS: FAQItem[] = [
@@ -200,12 +209,12 @@ export const FAQS: FAQItem[] = [
   {
     id: "faq-9",
     question: "What areas do you service?",
-    answer: "We cover the broader Dallas–Fort Worth metroplex and surrounding North Texas highway corridors, including Dallas, Fort Worth, Denton, Irving, Arlington, Grand Prairie, Lewisville, Hutchins, Wilmer, and surrounding logistics hubs along I-35, I-20, I-30, and I-45. If you are outside these areas, please call us to check availability."
+    answer: "Our mobile dispatch area is a 30-mile radius centered on Parker, Texas 75002. Nearby communities include Allen, Plano, Wylie, Murphy, McKinney, Richardson, Garland, Frisco and parts of Dallas. Coverage depends on the exact breakdown location and technician availability; call or text to confirm before dispatch."
   },
   {
     id: "faq-10",
     question: "How do I request roadside assistance?",
-    answer: "For immediate emergency response, call 469-929-4007 right away. You can also submit an emergency request through our online roadside assistance form with your exact location coordinates or highway exit."
+    answer: "Call or text 469-929-4007 for immediate assistance. You can also submit the online roadside request form with your location and repair details. To change an existing request, contact dispatch with your reference ID."
   },
   {
     id: "faq-11",
@@ -227,38 +236,38 @@ export const FAQS: FAQItem[] = [
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: "gal-1",
-    title: "Highway Shoulder Heavy-Duty Brake Chamber Service",
+    title: "Commercial Trailer Brake System",
     category: "Brake repairs",
-    image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=80",
-    description: "On-site replacement of a locked brake chamber on a commercial semi-trailer along the I-35 corridor."
+    image: "/service-photos/brakes.webp",
+    description: "Illustrative photograph of a heavy-duty trailer brake inspection."
   },
   {
     id: "gal-2",
-    title: "Commercial Semi-Truck Drive Axle Tire Replacement",
+    title: "Commercial Truck Tire Service",
     category: "Tire replacement",
-    image: "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1000&q=80",
-    description: "Rapid roadside installation of a new commercial grade tire following a severe highway blowout."
+    image: "/service-photos/tire.webp",
+    description: "Illustrative photograph of a technician working on a commercial truck wheel."
   },
   {
     id: "gal-3",
-    title: "Air Spring & Air Suspension Diagnostic",
+    title: "Air Spring & Suspension Inspection",
     category: "Air system repairs",
-    image: "https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1000&q=80",
-    description: "Tractor air suspension bag replacement restoring proper ride height and brake air pressure."
+    image: "/service-photos/air.webp",
+    description: "Illustrative photograph of a technician inspecting an air spring."
   },
   {
     id: "gal-4",
-    title: "Heavy-Duty Class 8 Truck Jump-Start & Charging Test",
+    title: "Heavy-Duty Electrical Diagnostics",
     category: "Roadside repairs",
-    image: "https://images.unsplash.com/photo-1508962914676-134849a727f0?auto=format&fit=crop&w=1000&q=80",
-    description: "High-amperage roadside jump start and alternator diagnostics on a stranded freight carrier."
+    image: "/service-photos/electrical.webp",
+    description: "Illustrative photograph of commercial truck battery testing."
   },
   {
     id: "gal-5",
-    title: "Mobile Service Vehicle Prepared for Emergency Dispatch",
+    title: "Mobile Roadside Assistance",
     category: "Mobile service vehicles",
-    image: "https://images.unsplash.com/photo-1592838064575-70ed626d3a0e?auto=format&fit=crop&w=1000&q=80",
-    description: "Fully equipped mobile unit loaded with commercial pneumatic tools, air lines, and high-volume air compressors."
+    image: "/service-photos/roadside.webp",
+    description: "Illustrative photograph of a mobile service vehicle assisting a semi-truck."
   },
   {
     id: "gal-6",
@@ -277,6 +286,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
 ];
 
 export const SERVICE_OPTIONS = [
+  ...CONFIRMED_SERVICES.map(service => service.title),
   "Flat or damaged tire",
   "Brake issue",
   "Air leak",

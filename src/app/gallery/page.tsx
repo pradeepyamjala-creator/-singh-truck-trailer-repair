@@ -52,7 +52,7 @@ export default function GalleryPage() {
               ROADSIDE REPAIR &amp; SERVICE GALLERY
             </h1>
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-              Explore our mobile service vehicles, heavy-duty commercial truck and trailer repair work, and roadside capabilities across North Texas.
+              Explore our mobile service vehicles, heavy-duty commercial truck and trailer repair work, and roadside capabilities within our 30-mile Parker service area. Illustrative service photos are shown alongside any uploaded business photographs.
             </p>
           </div>
 

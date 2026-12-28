@@ -15,7 +15,7 @@ import { BUSINESS_INFO } from '@/lib/constants';
 export const metadata: Metadata = {
   title: 'About Us | Singh Truck & Trailer Repair',
   description:
-    'Learn about Singh Truck & Trailer Repair: mobile roadside assistance and heavy-duty commercial truck and trailer repair across Dallas-Fort Worth and North Texas.',
+    'Learn about Singh Truck & Trailer Repair: mobile roadside assistance and heavy-duty commercial truck and trailer repair within 30 miles of Parker, Texas.',
 };
 
 export default function AboutPage() {
@@ -61,7 +61,7 @@ export default function AboutPage() {
                 Our goal is to provide dependable mobile repair services, minimize vehicle downtime, and help customers get back on the road safely.
               </p>
               <p className="text-sm text-slate-500">
-                Operating without the overhead and bottleneck queues of a traditional walk-in shop, our service vehicles are dispatched directly to highway shoulders, rest areas, distribution centers, and freight docks throughout North Texas.
+                Operating without the overhead and bottleneck queues of a traditional walk-in shop, our service vehicles are dispatched directly to highway shoulders, rest areas, distribution centers, and freight docks within 30 miles of Parker, TX.
               </p>
             </div>
 
@@ -108,7 +108,7 @@ export default function AboutPage() {
             <div className="w-full grid grid-cols-2 gap-3 text-left pt-4 border-t border-slate-100">
               <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
                 <span className="text-[10px] text-slate-500 font-mono uppercase block font-semibold">Coverage</span>
-                <span className="text-xs font-bold text-slate-900">DFW &amp; North Texas</span>
+                <span className="text-xs font-bold text-slate-900">30 miles from Parker, TX</span>
               </div>
               <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
                 <span className="text-[10px] text-slate-500 font-mono uppercase block font-semibold">Operating</span>

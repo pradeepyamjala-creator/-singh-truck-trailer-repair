@@ -29,6 +29,7 @@ export default function FleetServicesPage() {
 
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [notificationAccepted, setNotificationAccepted] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const toggleService = (title: string) => {
@@ -63,6 +64,7 @@ export default function FleetServicesPage() {
 
     if (res.success) {
       setSubmitted(true);
+      setNotificationAccepted(res.notificationAccepted);
       window.scrollTo({ top: 300, behavior: 'smooth' });
     } else {
       setErrorMsg(res.error || 'Failed to submit fleet inquiry. Please call us directly.');
@@ -82,7 +84,7 @@ export default function FleetServicesPage() {
               COMMERCIAL FLEET ROADSIDE SERVICES
             </h1>
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-medium">
-              Dependable mobile breakdown repair and tire support for trucking companies, logistics operators, freight carriers, and trailer fleets operating across North Texas.
+              Dependable mobile breakdown repair and tire support for trucking companies, logistics operators, freight carriers, and trailer fleets operating within our 30-mile Parker service area.
             </p>
           </div>
         </div>
@@ -100,7 +102,7 @@ export default function FleetServicesPage() {
               HAVE A FLEET UNIT DISABLED RIGHT NOW?
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
-              If a tractor or trailer in your fleet is currently broken down on a DFW highway, call our direct line for immediate mobile dispatch assistance.
+              If a tractor or trailer in your fleet is currently broken down on a highway in our Parker-area service radius, call our direct line for immediate mobile dispatch assistance.
             </p>
           </div>
 
@@ -177,7 +179,7 @@ export default function FleetServicesPage() {
                 FLEET INQUIRY SUBMITTED
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed font-medium">
-                Thank you for reaching out. We have received your fleet service details and will contact your representative to discuss ongoing mobile support.
+                {notificationAccepted ? 'Your fleet inquiry was saved and an email notification was submitted to dispatch.' : 'Your inquiry was saved, but the email notification could not be confirmed. Please call or text dispatch for a timely response.'}
               </p>
               <div className="pt-2">
                 <button
@@ -199,7 +201,7 @@ export default function FleetServicesPage() {
                   Fleet Service Inquiry Form
                 </h3>
                 <p className="text-xs text-slate-500 mt-1 font-medium">
-                  Connect with our team to discuss commercial fleet roadside support in North Texas.
+                  Connect with our team to discuss commercial fleet roadside support within 30 miles of Parker, TX.
                 </p>
               </div>
 

@@ -4,6 +4,7 @@ import React, { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import {
   Phone,
+  MessageSquare,
   Compass,
   AlertTriangle,
   CheckCircle2,
@@ -16,7 +17,9 @@ import { submitRoadsideRequest } from '@/lib/supabase';
 
 function RoadsideAssistanceForm() {
   const searchParams = useSearchParams();
-  const initialService = searchParams.get('service') || '';
+  const requestedService = searchParams.get('service') || '';
+  const initialService = SERVICE_OPTIONS.includes(requestedService) ? requestedService : '';
+  const initialHighway = searchParams.get('highway') || '';
 
   const [formData, setFormData] = useState({
     customer_name: '',
@@ -26,7 +29,7 @@ function RoadsideAssistanceForm() {
     truck_make_model: '',
     unit_number: '',
     breakdown_location: '',
-    highway: '',
+    highway: initialHighway,
     mile_marker: '',
     repair_type: initialService || SERVICE_OPTIONS[0],
     description: '',
@@ -42,6 +45,7 @@ function RoadsideAssistanceForm() {
 
   const [submitting, setSubmitting] = useState(false);
   const [submittedId, setSubmittedId] = useState<string | null>(null);
+  const [notificationAccepted, setNotificationAccepted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -111,6 +115,7 @@ function RoadsideAssistanceForm() {
 
     if (result.success && result.id) {
       setSubmittedId(result.id);
+      setNotificationAccepted(result.notificationAccepted);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
       setSubmitError(result.error || 'Failed to submit request. Please call us directly.');
@@ -137,10 +142,10 @@ function RoadsideAssistanceForm() {
             EMERGENCY ROADSIDE ASSISTANCE
           </h1>
           <p className="text-xs sm:text-sm text-slate-300 mt-1 font-medium">
-            Need immediate dispatcher contact? Call our direct hotline right now.
+            Within 30 miles of Parker, TX? Call or text dispatch directly for immediate assistance.
           </p>
         </div>
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
           <a
             href={`tel:${BUSINESS_INFO.phoneRaw}`}
             className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-brand-red hover:bg-brand-redHover text-white font-heading font-black text-base tracking-wide uppercase shadow-lg glow-red transition-all"
@@ -148,6 +153,7 @@ function RoadsideAssistanceForm() {
             <Phone className="w-5 h-5 animate-pulse" />
             <span>{BUSINESS_INFO.phoneDisplay}</span>
           </a>
+          <a href={`sms:${BUSINESS_INFO.smsRaw}`} className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl border border-amber-400 text-amber-300 font-bold"><MessageSquare className="w-5 h-5" /> Text</a>
         </div>
       </div>
 
@@ -175,7 +181,7 @@ function RoadsideAssistanceForm() {
             <span className="text-amber-700 font-bold block mb-1">
               Notice: Dispatch Confirmation
             </span>
-            Submitting this form does not automatically notify a technician or confirm dispatch. For urgent breakdowns, call dispatch now.
+            {notificationAccepted ? 'Your request was saved and a dispatch notification was submitted. This does not confirm technician availability or dispatch.' : 'Your request was saved, but we could not confirm that the email notification was accepted. Please call or text dispatch with your reference ID.'} For urgent breakdowns, call dispatch now.
           </div>
 
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -186,6 +192,8 @@ function RoadsideAssistanceForm() {
               <Phone className="w-4 h-4" />
               <span>Call Dispatch Now for Urgent Update</span>
             </a>
+            <a href={`sms:${BUSINESS_INFO.smsRaw}`} className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-slate-300 text-slate-900 font-bold text-sm"><MessageSquare className="w-4 h-4" /> Text Dispatch</a>
+            <a href={`/contact?reference=${encodeURIComponent(submittedId)}`} className="w-full sm:w-auto px-6 py-3.5 rounded-xl border border-brand-red text-brand-red font-bold text-sm">Change This Request</a>
             <button
               onClick={() => {
                 setSubmittedId(null);
@@ -509,7 +517,7 @@ function RoadsideAssistanceForm() {
           {/* Submission notice & Button */}
           <div className="pt-4 border-t-2 border-slate-100 space-y-4">
             <div className="text-xs text-slate-500 leading-relaxed font-medium">
-              By submitting this form, you authorize Singh Truck &amp; Trailer Repair to contact you at the provided telephone number via call or SMS regarding this roadside repair inquiry. No dispatch is finalized until confirmed with dispatch.
+              By submitting this form, you authorize Singh Truck &amp; Trailer Repair to use your request details for dispatch notifications and contact you by call or SMS about this inquiry. No dispatch is finalized until confirmed with dispatch.
             </div>
 
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4">

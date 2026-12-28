@@ -64,7 +64,7 @@ export default function PrivacyPolicyPage() {
               4. Data Protection &amp; Security
             </h2>
             <p>
-              We implement reasonable security practices and access restrictions to safeguard customer and fleet information. Access to request logs and customer contact details is restricted to authorized repair technicians and dispatch staff.
+              We use Supabase to store requests and Netlify Forms to transmit request notifications to our business email. These providers process request details to deliver and manage the requested service. We implement reasonable security practices and access restrictions to safeguard customer and fleet information. Access to request logs and customer contact details is restricted to authorized repair technicians and dispatch staff.
             </p>
           </section>
 

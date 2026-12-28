@@ -10,9 +10,9 @@ import {
 import { BUSINESS_INFO, SERVICE_AREAS, HIGHWAY_CORRIDORS } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Service Areas | Dallas-Fort Worth & North Texas Highway Corridors',
+  title: 'Service Areas | 30-Mile Mobile Repair Radius Around Parker, TX',
   description:
-    'Mobile heavy-duty truck and trailer repair coverage across 20 North Texas cities and major freight interstates: I-35, I-20, I-30, I-45, I-635, I-820, US-75, US-380.',
+    'Mobile heavy-duty truck and trailer repair within a 30-mile radius of Parker, Texas 75002, including nearby cities and major highway corridors.',
 };
 
 export default function ServiceAreasPage() {
@@ -26,10 +26,10 @@ export default function ServiceAreasPage() {
               CONFIRMED COVERAGE FOOTPRINT
             </span>
             <h1 className="font-heading font-black text-4xl sm:text-5xl text-white uppercase tracking-tight">
-              NORTH TEXAS SERVICE AREAS &amp; HIGHWAY CORRIDORS
+              30-MILE MOBILE SERVICE AREA
             </h1>
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-              Singh Truck &amp; Trailer Repair operates as a fully mobile roadside service across the Dallas–Fort Worth metroplex and surrounding logistics corridors.
+              Our mobile repair service covers a 30-mile radius centered on Parker, Texas 75002. We come to your truck or trailer; there is no walk-in repair shop.
             </p>
           </div>
         </div>
@@ -48,7 +48,7 @@ export default function ServiceAreasPage() {
               Direct Roadside Dispatch to Your Location
             </h2>
             <p className="text-sm text-slate-600 leading-relaxed font-medium">
-              We travel to your truck wherever you are stopped—on highway shoulders, rest stops, distribution terminals, or private yards throughout the greater DFW region.
+              We travel to your truck wherever you are stopped—on highway shoulders, rest stops, distribution terminals, or private yards within our 30-mile Parker dispatch area. City limits and travel distances vary; call or text with your exact location to confirm coverage.
             </p>
           </div>
 
@@ -70,10 +70,10 @@ export default function ServiceAreasPage() {
               Freight Lanes
             </span>
             <h2 className="font-heading font-black text-2xl sm:text-3xl text-slate-900 uppercase tracking-wide mt-1">
-              Confirmed Highway &amp; Interstate Corridors
+              Highways Within Our Service Radius
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 mt-1 font-medium">
-              Rapid response dispatched to active interstate routes and mile markers across North Texas.
+              Service is limited to highway segments inside the 30-mile radius and subject to technician availability.
             </p>
           </div>
 
@@ -121,10 +121,10 @@ export default function ServiceAreasPage() {
               Local Municipal Coverage
             </span>
             <h2 className="font-heading font-black text-2xl sm:text-3xl text-slate-900 uppercase tracking-wide mt-1">
-              Confirmed Service Cities (20 Locations)
+              Nearby Cities &amp; Communities
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 mt-1 font-medium">
-              Mobile units serve commercial hubs, distribution hubs, freight docks, and truck stops across these North Texas communities.
+              Examples of communities in or near our 30-mile coverage area. Only locations inside the service radius are included; dispatch confirms the exact breakdown location.
             </p>
           </div>
 
@@ -164,10 +164,10 @@ export default function ServiceAreasPage() {
             <Navigation className="w-6 h-6" />
           </div>
           <h3 className="font-heading font-black text-2xl text-white uppercase tracking-wide">
-            BROKEN DOWN OUTSIDE OUR PRIMARY LISTED AREAS?
+            NEED TO CONFIRM YOUR LOCATION?
           </h3>
           <p className="text-sm text-slate-300 leading-relaxed font-medium">
-            Truck routes and delivery schedules frequently extend beyond standard city limits. If your truck or trailer is disabled on an outlying highway, rural delivery road, or regional corridor, please call us directly. We will verify technician location and confirm whether we can deploy to your vehicle.
+            Share your location, highway or GPS coordinates. Dispatch will confirm whether it is within the 30-mile service radius and whether a technician is available.
           </p>
           <div className="pt-2">
             <a
