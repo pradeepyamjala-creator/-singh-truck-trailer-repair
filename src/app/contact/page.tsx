@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import {
   Phone,
@@ -28,6 +28,13 @@ export default function ContactPage() {
 
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [notificationAccepted, setNotificationAccepted] = useState(false);
+  useEffect(() => {
+    const reference = new URLSearchParams(window.location.search).get('reference');
+    if (reference && /^[a-f0-9-]{36}$/i.test(reference)) {
+      setFormData(prev => ({ ...prev, subject: `Change request ${reference}`, message: `Please update request ${reference}:\n` }));
+    }
+  }, []);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -45,6 +52,7 @@ export default function ContactPage() {
 
     if (res.success) {
       setSubmitted(true);
+      setNotificationAccepted(res.notificationAccepted);
       setFormData({ name: '', phone: '', email: '', subject: '', message: '' });
     } else {
       setErrorMsg(res.error || 'Failed to send message. Please call us directly.');
@@ -64,7 +72,7 @@ export default function ContactPage() {
               CONTACT DISPATCH &amp; REPAIR SUPPORT
             </h1>
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-medium">
-              For emergency highway roadside assistance, commercial fleet support, or general service inquiries in the Dallas–Fort Worth region.
+              For emergency highway roadside assistance, commercial fleet support, or general service inquiries within 30 miles of Parker, TX.
             </p>
           </div>
         </div>
@@ -98,13 +106,15 @@ export default function ContactPage() {
               </a>
 
               <a
-                href={`sms:${BUSINESS_INFO.smsRaw}?body=Inquiry%20regarding%20roadside%20repair:%20`}
+                href={`sms:${BUSINESS_INFO.smsRaw}`}
                 className="flex items-center justify-center gap-3 p-4 rounded-xl bg-brand-navy hover:bg-slate-800 text-white font-heading font-bold text-base uppercase tracking-wider transition-all shadow"
               >
                 <MessageSquare className="w-5 h-5 text-amber-400" />
                 <span>Send SMS Message</span>
               </a>
             </div>
+
+            <a href={`mailto:${BUSINESS_INFO.email}`} className="block break-all font-bold text-brand-red underline underline-offset-4">{BUSINESS_INFO.email}</a>
 
             {/* Key Information Cards */}
             <div className="space-y-4">
@@ -139,7 +149,7 @@ export default function ContactPage() {
                     Service Coverage
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 mt-0.5 font-medium">
-                    Serving 20 Dallas–Fort Worth municipalities and freight corridors: I-35, I-35E, I-35W, I-20, I-30, I-45, I-635, I-820, US-75, and US-380.
+                    Mobile service within a 30-mile radius of Parker, Texas 75002. Call or text your exact location to confirm coverage.
                   </p>
                 </div>
               </div>
@@ -170,7 +180,7 @@ export default function ContactPage() {
                 Send a General Message
               </h2>
               <p className="text-xs text-slate-500 mt-1 font-medium">
-                For non-emergency questions, fleet account inquiries, or business communications.
+                For general questions, fleet inquiries, or changes to existing service requests. Include the request reference ID when making a change.
               </p>
             </div>
 
@@ -183,7 +193,7 @@ export default function ContactPage() {
                   Message Sent Successfully
                 </h3>
                 <p className="text-xs text-slate-600 font-medium">
-                  Thank you. We have received your inquiry and will respond promptly.
+                  {notificationAccepted ? 'Your inquiry was saved and an email notification was submitted to dispatch.' : 'Your inquiry was saved, but the email notification could not be confirmed. Please call or text dispatch for a timely response.'}
                 </p>
                 <button
                   onClick={() => setSubmitted(false)}
@@ -248,7 +258,7 @@ export default function ContactPage() {
                   </label>
                   <input
                     type="text"
-                    placeholder="e.g. Service Area Inquiry / Fleet Quote"
+                    placeholder="Service inquiry, fleet quote, or change request ID"
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                     className="w-full px-4 py-3 rounded-xl bg-slate-50 border-2 border-slate-200 focus:border-brand-navy focus:bg-white text-slate-900 text-sm font-medium outline-none transition-all placeholder:text-slate-400"
