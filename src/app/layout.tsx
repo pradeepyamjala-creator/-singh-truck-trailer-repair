@@ -99,9 +99,6 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  alternates: {
-    canonical: BUSINESS_INFO.url,
-  },
 };
 
 export default function RootLayout({
@@ -113,28 +110,12 @@ export default function RootLayout({
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'AutomotiveBusiness',
+    '@id': `${BUSINESS_INFO.url}/#business`,
     name: BUSINESS_INFO.name,
     image: `${BUSINESS_INFO.url}/logo-badge.png`,
     telephone: BUSINESS_INFO.phoneRaw,
     url: BUSINESS_INFO.url,
-    priceRange: '$$',
     description: BUSINESS_INFO.introText,
-    openingHoursSpecification: [
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: [
-          'Monday',
-          'Tuesday',
-          'Wednesday',
-          'Thursday',
-          'Friday',
-          'Saturday',
-          'Sunday',
-        ],
-        opens: '00:00',
-        closes: '23:59',
-      },
-    ],
     areaServed: [
       {
         '@type': 'AdministrativeArea',
@@ -145,15 +126,6 @@ export default function RootLayout({
         name: 'North Texas',
       },
     ],
-    serviceArea: {
-      '@type': 'GeoCircle',
-      geoMidpoint: {
-        '@type': 'GeoCoordinates',
-        latitude: 32.7767,
-        longitude: -96.7970,
-      },
-      geoRadius: '80000',
-    },
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Commercial Truck & Trailer Roadside Services',

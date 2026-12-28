@@ -1,13 +1,15 @@
 import { ServiceCategory, FAQItem, GalleryItem } from '@/types';
 
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://singhtruckrepairss.netlify.app").replace(/\/+$/, "");
+
 export const BUSINESS_INFO = {
   name: "Singh Truck & Trailer Repair",
   legalName: "Singh Truck & Trailer Repair",
   phoneDisplay: "469-929-4007",
   phoneRaw: "+14699294007",
   smsRaw: "+14699294007",
-  domain: "singhtrucksrepair.com",
-  url: "https://singhtrucksrepair.com",
+  domain: new URL(siteUrl).hostname,
+  url: siteUrl,
   operatingHours: "24/7 Roadside Assistance (Subject to Confirmation)",
   businessModel: "Mobile Roadside Assistance & On-Location Commercial Repair",
   businessType: "Mobile Heavy-Duty Commercial Vehicle Repair",
@@ -101,7 +103,7 @@ export const CONFIRMED_SERVICES: ServiceCategory[] = [
     title: "Mobile Roadside Assistance",
     shortDesc: "Rapid dispatch to highways, rest areas, and distribution docks across North Texas for commercial semi-trucks & trailers.",
     iconName: "Truck",
-    image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=800&q=80",
     items: [
       "Emergency truck repair",
       "Mobile semi-truck repair",
