@@ -11,12 +11,41 @@ function client() {
   if (!supabase) throw new Error('Database is not configured.');
   return supabase;
 }
-async function submit(table: string, fields: Record<string, unknown>) {
+// Save to Supabase first; submit a dispatch email notification copy via Netlify Forms.
+async function notifyDispatch(table: string, id: string, fields: Record<string, unknown>): Promise<boolean> {
+  const types: Record<string, string> = {
+    roadside_requests: 'Roadside service request',
+    fleet_inquiries: 'Fleet service inquiry',
+    contact_messages: 'Contact inquiry or request change',
+  };
+  const name = String(fields.customer_name || fields.contact_person || fields.name || '');
+  const phone = String(fields.phone_number || fields.phone || '');
+  const email = String(fields.email_address || fields.email || '');
+  const details = Object.entries(fields)
+    .filter(([key, value]) => !['customer_name', 'contact_person', 'name', 'phone_number', 'phone', 'email_address', 'email'].includes(key) && value !== null && value !== '')
+    .map(([key, value]) => key.replaceAll('_', ' ') + ': ' + (Array.isArray(value) ? value.join(', ') : String(value)))
+    .join('\n');
+  const body = new URLSearchParams({ 'form-name': 'dispatch-inquiries', 'bot-field': '', request_type: types[table] || 'Service inquiry', reference_id: id, name, phone, email, details });
+  try {
+    const response = await fetch('/__forms.html', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: body.toString(),
+      signal: AbortSignal.timeout(10000),
+    });
+    return response.ok;
+  } catch {
+    return false;
+  }
+}
+type SubmitResult = { success: true; id: string; notificationAccepted: boolean; error?: never } | { success: false; error: string; id?: never; notificationAccepted?: never };
+async function submit(table: string, fields: Record<string, unknown>): Promise<SubmitResult> {
   try {
     const id = crypto.randomUUID();
     const { error } = await client().from(table).insert({ ...fields, id });
     if (error) throw error;
-    return { success: true, id };
+    const notificationAccepted = await notifyDispatch(table, id, fields);
+    return { success: true, id, notificationAccepted };
   } catch {
     return { success: false, error: failure };
   }
