@@ -3,7 +3,8 @@ import type { Metadata } from 'next';
 import { BUSINESS_INFO } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Service Disclaimer | Singh Truck & Trailer Repair',
+  title: 'Service Disclaimer',
+  alternates: { canonical: '/service-disclaimer' },
   description:
     'Service Disclaimer outlining roadside dispatch scope, emergency hazards, and repair limitations.',
 };
