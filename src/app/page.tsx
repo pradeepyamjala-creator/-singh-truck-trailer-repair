@@ -64,7 +64,7 @@ export default function HomePage() {
               Mobile Truck &amp; Trailer <span className="block text-amber-400">Roadside Repair</span>
             </h1>
             <p className="max-w-2xl text-base sm:text-lg leading-relaxed text-slate-100">
-              Mobile heavy-duty repairs for semi-trucks, trailers and commercial fleets within 30 miles of Parker, TX. Call or text 24/7 to confirm technician availability.
+              Mobile heavy-duty repairs for semi-trucks, trailers and commercial fleets within 30 miles of Parker, TX. Call or text daily, 8 AM–10 PM Central, to confirm technician availability.
             </p>
             <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 pt-2">
               <a href={`tel:${BUSINESS_INFO.phoneRaw}`} className="inline-flex items-center justify-center gap-3 rounded-lg bg-brand-red hover:bg-brand-redHover text-white font-bold px-6 py-4 text-lg shadow-lg">
@@ -345,7 +345,7 @@ export default function HomePage() {
                 </p>
               </div>
               <div className="mt-4 pt-3 border-t border-slate-100">
-                <span className="text-[11px] font-mono font-bold text-brand-red">Direct contact 24/7</span>
+                <span className="text-[11px] font-mono font-bold text-brand-red">Daily 8 AM–10 PM CT</span>
               </div>
             </div>
 
@@ -439,7 +439,7 @@ export default function HomePage() {
       <section className="py-16 bg-brand-red relative overflow-hidden text-white shadow-2xl">
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
           <span className="inline-block px-4 py-1.5 rounded-full bg-black/40 text-amber-300 font-mono text-xs font-black uppercase tracking-widest">
-            24/7 Mobile Dispatch Available
+            Mobile Dispatch • 8 AM–10 PM Daily
           </span>
 
           <h2 className="font-heading font-black text-4xl sm:text-5xl lg:text-6xl tracking-tight uppercase leading-none text-white">
