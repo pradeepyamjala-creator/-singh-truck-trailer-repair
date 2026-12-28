@@ -6,6 +6,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import {
   Phone,
+  MessageSquare,
   Wrench,
   Disc,
   ShieldAlert,
@@ -57,18 +58,19 @@ export default function HomePage() {
         <div className="relative max-w-7xl w-full mx-auto px-5 sm:px-8 lg:px-10 py-12 sm:py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_330px] items-center gap-8 lg:gap-12">
           <div className="min-w-0 space-y-5">
             <div className="inline-flex items-center gap-2 text-sm font-semibold text-amber-300">
-              <MapPin className="w-4 h-4 shrink-0" /> Dallas–Fort Worth • North Texas
+              <MapPin className="w-4 h-4 shrink-0" /> 30-mile radius of Parker, TX
             </div>
             <h1 className="font-heading font-black text-[2.5rem] sm:text-5xl lg:text-6xl xl:text-7xl uppercase leading-[1.06] tracking-tight">
               Mobile Truck &amp; Trailer <span className="block text-amber-400">Roadside Repair</span>
             </h1>
             <p className="max-w-2xl text-base sm:text-lg leading-relaxed text-slate-100">
-              Heavy-duty repair for semi-trucks, trailers and commercial fleets. Call for 24/7 roadside assistance and confirm technician availability before dispatch.
+              Mobile heavy-duty repairs for semi-trucks, trailers and commercial fleets within 30 miles of Parker, TX. Call or text 24/7 to confirm technician availability.
             </p>
             <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 pt-2">
               <a href={`tel:${BUSINESS_INFO.phoneRaw}`} className="inline-flex items-center justify-center gap-3 rounded-lg bg-brand-red hover:bg-brand-redHover text-white font-bold px-6 py-4 text-lg shadow-lg">
                 <Phone className="w-5 h-5 shrink-0" /> <span className="whitespace-nowrap">{BUSINESS_INFO.phoneDisplay}</span>
               </a>
+              <a href={`sms:${BUSINESS_INFO.smsRaw}`} className="inline-flex items-center justify-center gap-2 rounded-lg border border-amber-400 text-amber-300 hover:bg-brand-navy px-6 py-4 font-bold"><MessageSquare className="w-5 h-5" /> Text us</a>
               <Link href="/roadside-assistance" className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/70 bg-brand-navy/70 hover:bg-brand-navy text-white px-6 py-4 font-bold">
                 Request service <ArrowRight className="w-4 h-4 shrink-0" />
               </Link>
@@ -113,7 +115,7 @@ export default function HomePage() {
                 OUR MOBILE REPAIR SERVICES
               </h2>
               <p className="text-base text-slate-600 max-w-2xl mt-2">
-                Mobile repairs at your breakdown location when the issue can be safely resolved on site.
+                Mobile repairs at your breakdown location when the issue can be safely resolved on site. Service photos are illustrative.
               </p>
             </div>
 
@@ -136,8 +138,9 @@ export default function HomePage() {
                 <div className="relative h-48 w-full overflow-hidden bg-slate-200">
                   <Image
                     src={service.image}
-                    alt={service.title}
+                    alt={`Illustrative photo of ${service.title.toLowerCase()}`}
                     fill
+                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute top-4 left-4 p-2.5 rounded-xl bg-white shadow-md border border-slate-200">
@@ -308,7 +311,7 @@ export default function HomePage() {
                 Support for Drivers &amp; Fleets
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed font-medium">
-                Whether you operate a single tractor or manage a commercial fleet across North Texas, we provide clear communication and reliable assistance.
+                Whether you operate a single tractor or manage a commercial fleet within our Parker-area service radius, we provide clear communication and reliable assistance.
               </p>
             </div>
           </div>
@@ -400,10 +403,10 @@ export default function HomePage() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 mb-6">
             <div>
               <h3 className="font-heading font-black text-xl text-white uppercase tracking-wide">
-                NORTH TEXAS FREIGHT CORRIDOR COVERAGE
+                30-MILE PARKER SERVICE AREA
               </h3>
               <p className="text-xs text-slate-300">
-                Regular mobile response along major Dallas–Fort Worth trucking routes.
+                Mobile response along major routes within a 30-mile radius of Parker, TX.
               </p>
             </div>
             <Link
