@@ -24,13 +24,15 @@ import {
   Save,
   X,
 } from 'lucide-react';
-import type { RoadsideRequest, FleetInquiry, RoadsideStatus, GalleryItem } from '@/types';
+import type { RoadsideRequest, FleetInquiry, RoadsideStatus, GalleryItem, ContactMessage } from '@/types';
 import {
   isSupabaseConfigured,
+  supabase,
+  fetchContactMessages,
+  updateContactMessage,
   fetchRoadsideRequests,
   updateRoadsideRequest,
   fetchFleetInquiries,
-  updateFleetInquiry,
   fetchGalleryImages,
   createGalleryImage,
   updateGalleryImage,
@@ -68,11 +70,15 @@ const GALLERY_CATEGORIES: GalleryItem['category'][] = [
 
 export default function AdminDashboardPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [pinInput, setPinInput] = useState('');
-  const [pinError, setPinError] = useState(false);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [authError, setAuthError] = useState('');
+  const [authBusy, setAuthBusy] = useState(false);
+  const [dataError, setDataError] = useState('');
+  const [contactMessages, setContactMessages] = useState<ContactMessage[]>([]);
 
-  // Tabs: 'requests' | 'fleet' | 'gallery' | 'settings' | 'setup'
-  const [activeTab, setActiveTab] = useState<'requests' | 'fleet' | 'gallery' | 'settings' | 'setup'>('requests');
+  // Tabs: 'requests' | 'fleet' | 'gallery' | 'settings' | 'setup' | 'contact'
+  const [activeTab, setActiveTab] = useState<'requests' | 'fleet' | 'gallery' | 'settings' | 'setup' | 'contact'>('requests');
 
   const [roadsideRequests, setRoadsideRequests] = useState<RoadsideRequest[]>([]);
   const [fleetInquiries, setFleetInquiries] = useState<FleetInquiry[]>([]);
@@ -93,52 +99,75 @@ export default function AdminDashboardPage() {
   const [gallerySuccessMsg, setGallerySuccessMsg] = useState<string | null>(null);
 
   // Business settings state
-  const [bizSettings, setBizSettings] = useState({
+  const [bizSettings] = useState({
     phone: BUSINESS_INFO.phoneDisplay,
     operatingHours: BUSINESS_INFO.operatingHours,
     targetMarket: BUSINESS_INFO.targetMarket,
     domain: BUSINESS_INFO.domain,
   });
-  const [settingsSaved, setSettingsSaved] = useState(false);
 
   // Check URL hash for direct tab switching
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const hash = window.location.hash.replace('#', '');
-      if (['requests', 'fleet', 'gallery', 'settings', 'setup'].includes(hash)) {
+      if (['requests', 'fleet', 'gallery', 'settings', 'setup', 'contact'].includes(hash)) {
         setActiveTab(hash as any);
       }
     }
   }, []);
 
-  const handlePinSubmit = (e: React.FormEvent) => {
+  useEffect(() => {
+    if (!supabase) return;
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      const allowed = session?.user.app_metadata?.singh_staff === true;
+      setIsAuthenticated(allowed);
+      if (!allowed) {
+        setRoadsideRequests([]); setFleetInquiries([]); setContactMessages([]); setGalleryImages([]);
+      }
+    });
+    return () => subscription.unsubscribe();
+  }, []);
+
+  const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
-    const validPin = process.env.NEXT_PUBLIC_ADMIN_PIN || '4699';
-    if (pinInput.trim() === validPin) {
-      setIsAuthenticated(true);
-      setPinError(false);
-    } else {
-      setPinError(true);
+    if (!supabase) { setAuthError('Staff login is unavailable.'); return; }
+    setAuthBusy(true);
+    setAuthError('');
+    try {
+      const { data, error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+      if (error || data.user?.app_metadata?.singh_staff !== true) {
+        await supabase.auth.signOut();
+        setAuthError('Sign-in failed or this account is not authorized for staff access.');
+      }
+    } catch {
+      setAuthError('Unable to sign in. Please try again.');
+    } finally {
+      setPassword('');
+      setAuthBusy(false);
     }
+  };
+
+  const logout = async () => {
+    if (supabase) await supabase.auth.signOut();
+    setIsAuthenticated(false);
+    setRoadsideRequests([]); setFleetInquiries([]); setContactMessages([]); setGalleryImages([]);
   };
 
   const loadData = async () => {
     setLoading(true);
-    const [requests, fleets, images] = await Promise.all([
-      fetchRoadsideRequests(),
-      fetchFleetInquiries(),
-      fetchGalleryImages(),
-    ]);
-    setRoadsideRequests(requests);
-    setFleetInquiries(fleets);
-    setGalleryImages(images);
-    setLoading(false);
+    setDataError('');
+    try {
+      const [requests, fleets, images, contacts] = await Promise.all([
+        fetchRoadsideRequests(), fetchFleetInquiries(), fetchGalleryImages(true), fetchContactMessages(),
+      ]);
+      setRoadsideRequests(requests); setFleetInquiries(fleets); setGalleryImages(images); setContactMessages(contacts);
+    } catch {
+      setDataError('Could not load dashboard data. Check your connection and permissions, then refresh.');
+    } finally { setLoading(false); }
   };
 
   useEffect(() => {
-    if (isAuthenticated) {
-      loadData();
-    }
+    if (isAuthenticated) loadData();
   }, [isAuthenticated]);
 
   const handleStatusChange = async (id: string, newStatus: RoadsideStatus) => {
@@ -147,11 +176,11 @@ export default function AdminDashboardPage() {
       setRoadsideRequests((prev) =>
         prev.map((r) => (r.id === id ? { ...r, status: newStatus } : r))
       );
-    }
+    } else setDataError('Request status could not be saved.');
   };
 
   const handleNotesChange = async (id: string, notes: string) => {
-    await updateRoadsideRequest(id, { admin_notes: notes });
+    if (!await updateRoadsideRequest(id, { admin_notes: notes })) { setDataError('Notes could not be saved.'); return; }
     setRoadsideRequests((prev) =>
       prev.map((r) => (r.id === id ? { ...r, admin_notes: notes } : r))
     );
@@ -167,15 +196,14 @@ export default function AdminDashboardPage() {
       setGallerySuccessMsg('Image added successfully to cloud database!');
       setNewImage({ title: '', category: 'Roadside repairs', image: '', description: '' });
       setShowAddImage(false);
-      const updated = await fetchGalleryImages();
-      setGalleryImages(updated);
+      await loadData();
       setTimeout(() => setGallerySuccessMsg(null), 3000);
-    }
+    } else { setDataError('Photo could not be added.'); }
   };
 
   const handleDeleteImage = async (id: string) => {
     if (confirm('Are you sure you want to delete this photo from the gallery?')) {
-      await deleteGalleryImage(id);
+      if (!await deleteGalleryImage(id)) { setDataError('Photo could not be deleted.'); return; }
       setGalleryImages((prev) => prev.filter((img) => img.id !== id));
       setGallerySuccessMsg('Photo removed.');
       setTimeout(() => setGallerySuccessMsg(null), 3000);
@@ -183,10 +211,9 @@ export default function AdminDashboardPage() {
   };
 
   const handleSaveEditImage = async (id: string, updates: Partial<GalleryItem>) => {
-    await updateGalleryImage(id, updates);
+    if (!await updateGalleryImage(id, updates)) { setDataError('Photo could not be updated.'); return; }
     setEditingImageId(null);
-    const updated = await fetchGalleryImages();
-    setGalleryImages(updated);
+    await loadData();
     setGallerySuccessMsg('Image updated successfully.');
     setTimeout(() => setGallerySuccessMsg(null), 3000);
   };
@@ -218,34 +245,16 @@ export default function AdminDashboardPage() {
             </p>
           </div>
 
-          <form onSubmit={handlePinSubmit} className="space-y-4">
-            <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                Enter Administrator Security PIN
-              </label>
-              <input
-                type="password"
-                maxLength={8}
-                autoFocus
-                placeholder="Default PIN: 4699"
-                value={pinInput}
-                onChange={(e) => setPinInput(e.target.value)}
-                className="w-full text-center tracking-[0.5em] font-mono text-2xl px-4 py-3 rounded-xl bg-slate-50 border-2 border-slate-300 focus:border-brand-red text-slate-900 outline-none"
-              />
-            </div>
-
-            {pinError && (
-              <p className="text-xs text-brand-red font-bold">
-                Invalid Security PIN. Try &apos;4699&apos; or check .env.local
-              </p>
-            )}
-
-            <button
-              type="submit"
-              className="w-full py-3.5 rounded-xl bg-brand-red hover:bg-brand-redHover text-white font-heading font-black text-base uppercase tracking-wider shadow-lg glow-red transition-all"
-            >
-              Access Dispatch Dashboard
-            </button>
+          <form onSubmit={handleSignIn} className="space-y-4 text-left">
+            <label className="block text-sm font-bold text-slate-700">Staff email
+              <input type="email" autoComplete="username" required value={email} onChange={e => setEmail(e.target.value)} className="w-full mt-2 p-3 border rounded-xl" />
+            </label>
+            <label className="block text-sm font-bold text-slate-700">Password
+              <input type="password" autoComplete="current-password" required value={password} onChange={e => setPassword(e.target.value)} className="w-full mt-2 p-3 border rounded-xl" />
+            </label>
+            {authError && <p role="alert" className="text-sm text-brand-red">{authError}</p>}
+            <button disabled={authBusy || !isSupabaseConfigured} type="submit" className="w-full py-3 rounded-xl bg-brand-red text-white font-bold disabled:opacity-50">{authBusy ? 'Signing in…' : 'Sign in'}</button>
+            {!isSupabaseConfigured && <p role="alert">Staff login is not configured.</p>}
           </form>
 
           <p className="text-[11px] text-slate-400">
@@ -277,7 +286,7 @@ export default function AdminDashboardPage() {
                   {isSupabaseConfigured ? (
                     <span className="text-emerald-400 font-bold">Supabase Connected (Live DB)</span>
                   ) : (
-                    <span className="text-amber-400 font-bold">Local Storage Mode</span>
+                    <span className="text-amber-400 font-bold">Database unavailable</span>
                   )}
                 </span>
               </div>
@@ -294,7 +303,7 @@ export default function AdminDashboardPage() {
               <span>Refresh Data</span>
             </button>
             <button
-              onClick={() => setIsAuthenticated(false)}
+              onClick={logout}
               className="px-3.5 py-2 rounded-lg bg-red-600/20 border border-red-500 text-xs font-bold text-red-300 hover:bg-red-600 hover:text-white transition-all"
             >
               Log Out
@@ -302,6 +311,7 @@ export default function AdminDashboardPage() {
           </div>
         </div>
 
+        {dataError && <div role="alert" className="p-4 rounded-xl bg-red-50 text-red-800">{dataError}</div>}
         {/* Global Success Banner */}
         {gallerySuccessMsg && (
           <div className="p-4 bg-emerald-50 border-2 border-emerald-500 text-emerald-800 rounded-xl text-xs font-bold flex items-center gap-2 shadow">
@@ -379,6 +389,7 @@ export default function AdminDashboardPage() {
             <span>Fleet Inquiries ({fleetInquiries.length})</span>
           </button>
 
+          <button onClick={() => setActiveTab('contact')} className={`pb-3 px-3 text-sm font-bold ${activeTab === 'contact' ? 'border-b-4 border-brand-red text-brand-red' : 'text-slate-500'}`}>Contact inbox ({contactMessages.length})</button>
           <button
             onClick={() => setActiveTab('settings')}
             className={`pb-3 px-3 text-sm font-heading font-bold uppercase tracking-wider transition-colors flex items-center gap-2 ${
@@ -814,74 +825,31 @@ export default function AdminDashboardPage() {
           </div>
         )}
 
-        {/* TAB 4: BUSINESS SETTINGS */}
+        {activeTab === 'contact' && (
+          <section className="space-y-4">
+            <h2 className="text-xl font-bold">Contact messages</h2>
+            {contactMessages.length === 0 && <p>No contact messages yet.</p>}
+            {contactMessages.map(message => (
+              <article key={message.id} className="bg-white p-5 rounded-xl border space-y-2">
+                <h3 className="font-bold">{message.name} — {message.subject || 'General inquiry'}</h3>
+                <p className="text-xs text-slate-600">{new Date(message.created_at).toLocaleString()}</p>
+                <p><a href={'tel:' + message.phone}>{message.phone}</a>{message.email && <> · <a href={'mailto:' + message.email}>{message.email}</a></>}</p>
+                <p className="whitespace-pre-wrap">{message.message}</p>
+                <label className="text-sm font-bold">Status <select className="border rounded p-2" value={message.status} onChange={async e => {
+                  const status = e.target.value as ContactMessage['status'];
+                  if (await updateContactMessage(message.id, status)) setContactMessages(prev => prev.map(m => m.id === message.id ? { ...m, status } : m));
+                  else setDataError('Message status could not be saved.');
+                }}><option>New</option><option>Replied</option><option>Archived</option></select></label>
+              </article>
+            ))}
+          </section>
+        )}
         {activeTab === 'settings' && (
-          <div className="bg-white p-6 sm:p-10 rounded-2xl border-2 border-slate-200 max-w-3xl space-y-6 shadow-card">
-            <div className="border-b border-slate-200 pb-3">
-              <h2 className="font-heading font-black text-2xl text-slate-900 uppercase tracking-wide">
-                Business &amp; Operating Settings
-              </h2>
-              <p className="text-xs text-slate-500 font-medium mt-1">
-                Configure primary dispatch hotline, coverage zone, and operating hours.
-              </p>
-            </div>
-
-            {settingsSaved && (
-              <div className="p-3 bg-emerald-50 border border-emerald-500 text-emerald-800 rounded-lg text-xs font-bold flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 shrink-0" />
-                <span>Settings saved successfully.</span>
-              </div>
-            )}
-
-            <div className="space-y-4">
-              <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                  Primary Phone Number
-                </label>
-                <input
-                  type="text"
-                  value={bizSettings.phone}
-                  onChange={(e) => setBizSettings({ ...bizSettings, phone: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-sm font-bold outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                  Operating Hours Label
-                </label>
-                <input
-                  type="text"
-                  value={bizSettings.operatingHours}
-                  onChange={(e) => setBizSettings({ ...bizSettings, operatingHours: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-sm font-medium outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                  Registered Domain
-                </label>
-                <input
-                  type="text"
-                  value={bizSettings.domain}
-                  onChange={(e) => setBizSettings({ ...bizSettings, domain: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-sm font-medium outline-none"
-                />
-              </div>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setSettingsSaved(true);
-                  setTimeout(() => setSettingsSaved(false), 3000);
-                }}
-                className="px-6 py-3 rounded-xl bg-brand-red text-white text-xs font-heading font-black uppercase tracking-wider shadow-md hover:bg-brand-redHover transition-colors"
-              >
-                Save Settings
-              </button>
-            </div>
-          </div>
+          <section className="bg-white p-6 rounded-xl border space-y-3 max-w-3xl">
+            <h2 className="text-xl font-bold">Business settings</h2>
+            <p>These details are read-only until a persistent settings feature is configured.</p>
+            <p>Phone: {bizSettings.phone}</p><p>Hours: {bizSettings.operatingHours}</p><p>Domain: {bizSettings.domain}</p>
+          </section>
         )}
 
         {/* TAB 5: SETUP INSTRUCTIONS */}
