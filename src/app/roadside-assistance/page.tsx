@@ -166,7 +166,7 @@ function RoadsideAssistanceForm() {
               Reference ID: <span className="font-mono text-slate-900">{submittedId}</span>
             </p>
             <p className="text-sm text-slate-700 max-w-xl mx-auto pt-2 leading-relaxed font-medium">
-              Your request details have been transmitted to our North Texas mobile dispatcher. Our team will review technician availability and contact you at{' '}
+              Your request was saved. Call dispatch to confirm that a technician is available. We may contact you at{' '}
               <strong className="text-slate-900">{formData.phone_number}</strong> to confirm service and arrival details.
             </p>
           </div>
@@ -175,7 +175,7 @@ function RoadsideAssistanceForm() {
             <span className="text-amber-700 font-bold block mb-1">
               Notice: Dispatch Confirmation
             </span>
-            Submitting this request alerts our team. A technician is only officially dispatched once service availability and repair scope have been confirmed via phone call.
+            Submitting this form does not automatically notify a technician or confirm dispatch. For urgent breakdowns, call dispatch now.
           </div>
 
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
