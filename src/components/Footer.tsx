@@ -14,10 +14,10 @@ export default function Footer() {
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
           <div>
             <h3 className="font-heading font-black text-xl md:text-2xl text-white uppercase tracking-wider">
-              HEAVY-DUTY BREAKDOWN ON A DFW CORRIDOR?
+              HEAVY-DUTY BREAKDOWN NEAR PARKER, TX?
             </h3>
             <p className="text-sm text-slate-300">
-              Immediate mobile commercial truck &amp; trailer roadside assistance across North Texas.
+              Immediate mobile commercial truck &amp; trailer roadside assistance within 30 miles of Parker, TX.
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-3">
@@ -63,7 +63,7 @@ export default function Footer() {
             </div>
 
             <p className="text-sm text-slate-300 leading-relaxed font-medium">
-              Mobile roadside assistance and heavy-duty truck and trailer repair specializing in commercial semi-trucks, tractor-trailers, and fleet support throughout North Texas.
+              Mobile roadside assistance and heavy-duty truck and trailer repair specializing in commercial semi-trucks, tractor-trailers, and fleet support within our 30-mile Parker service area.
             </p>
 
             <div className="pt-2 space-y-2 text-xs text-slate-200">
@@ -73,7 +73,7 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-amber-400 shrink-0" />
-                <span>Mobile Service — Dallas-Fort Worth &amp; North TX</span>
+                <span>Mobile Service — 30-mile radius of Parker, TX</span>
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-brand-red shrink-0" />
@@ -81,6 +81,7 @@ export default function Footer() {
                   {BUSINESS_INFO.phoneDisplay}
                 </a>
               </div>
+              <a href={`mailto:${BUSINESS_INFO.email}`} className="block break-all text-amber-300 hover:underline">{BUSINESS_INFO.email}</a>
             </div>
           </div>
 
@@ -117,9 +118,9 @@ export default function Footer() {
           {/* Primary Service Areas */}
           <div>
             <h4 className="font-heading font-bold text-white uppercase tracking-wider text-base mb-4 border-b border-brand-navyBorder pb-2 flex items-center justify-between">
-              DFW Service Hubs
+              Parker-Area Coverage
               <Link href="/service-areas" className="text-xs text-amber-400 hover:underline">
-                View All 20 &rarr;
+                View All &rarr;
               </Link>
             </h4>
             <div className="grid grid-cols-2 gap-x-2 gap-y-1.5 text-xs text-slate-300">
@@ -133,7 +134,7 @@ export default function Footer() {
             <div className="mt-4 pt-3 border-t border-brand-navyBorder text-xs text-slate-300">
               <p className="font-bold text-amber-400 mb-1">Interstate Corridors Covered:</p>
               <p className="text-[11px] text-slate-300 leading-relaxed">
-                I-35 &bull; I-35E &bull; I-35W &bull; I-20 &bull; I-30 &bull; I-45 &bull; I-635 &bull; I-820 &bull; US-75 &bull; US-380
+                US-75 &bull; SH-121 &bull; PGBT &bull; I-635 &bull; I-30 &bull; US-380 &bull; DNT &bull; SH-78
               </p>
             </div>
           </div>
