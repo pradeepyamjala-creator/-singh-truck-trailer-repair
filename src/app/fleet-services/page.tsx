@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { BUSINESS_INFO, CONFIRMED_SERVICES } from '@/lib/constants';
 import { submitFleetInquiry } from '@/lib/supabase';
+import { trackAnalyticsEvent } from '@/lib/analytics';
 
 export default function FleetServicesPage() {
   const [formData, setFormData] = useState({
@@ -63,6 +64,7 @@ export default function FleetServicesPage() {
     setSubmitting(false);
 
     if (res.success) {
+      trackAnalyticsEvent('fleet_inquiry');
       setSubmitted(true);
       setNotificationAccepted(res.notificationAccepted);
       window.scrollTo({ top: 300, behavior: 'smooth' });
