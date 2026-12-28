@@ -30,7 +30,7 @@ export default function Header() {
     <header className="sticky top-0 z-50 bg-brand-navy text-white shadow-lg">
       <div className="bg-brand-navyLight border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center gap-3 py-2 text-xs">
-          <span className="text-amber-300 font-semibold">24/7 Roadside Assistance</span>
+          <span className="text-amber-300 font-semibold">Roadside Assistance • 8 AM–10 PM CT</span>
           <span className="hidden sm:flex items-center gap-1 text-slate-300"><MapPin className="w-3.5 h-3.5" /> 30-mile radius of Parker, TX</span>
         </div>
       </div>

@@ -3,7 +3,8 @@ import type { Metadata } from 'next';
 import { BUSINESS_INFO } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | Singh Truck & Trailer Repair',
+  title: 'Privacy Policy',
+  alternates: { canonical: '/privacy-policy' },
   description:
     'Privacy Policy for Singh Truck & Trailer Repair explaining the collection and use of contact, vehicle, and GPS breakdown location information.',
 };

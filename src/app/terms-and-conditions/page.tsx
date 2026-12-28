@@ -3,7 +3,8 @@ import type { Metadata } from 'next';
 import { BUSINESS_INFO } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Terms & Conditions | Singh Truck & Trailer Repair',
+  title: 'Terms & Conditions',
+  alternates: { canonical: '/terms-and-conditions' },
   description:
     'Terms and Conditions for Singh Truck & Trailer Repair mobile roadside assistance and commercial vehicle repair services.',
 };

@@ -106,7 +106,7 @@ export default function ServiceAreasPage() {
                     Request on {corridor.code} &rarr;
                   </Link>
                   <a href={`tel:${BUSINESS_INFO.phoneRaw}`} className="text-slate-600 hover:text-slate-900 font-bold">
-                    Call 24/7
+                    Call 8 AM–10 PM CT
                   </a>
                 </div>
               </div>

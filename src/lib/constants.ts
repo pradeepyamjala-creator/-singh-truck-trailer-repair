@@ -1,6 +1,6 @@
 import { ServiceCategory, FAQItem, GalleryItem } from '@/types';
 
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://singhtruckrepairss.netlify.app").replace(/\/+$/, "");
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.singhtruckrepairs.com").replace(/\/+$/, "");
 
 export const BUSINESS_INFO = {
   name: "Singh Truck & Trailer Repair",
@@ -14,7 +14,7 @@ export const BUSINESS_INFO = {
   smsRaw: "+14699294007",
   domain: new URL(siteUrl).hostname,
   url: siteUrl,
-  operatingHours: "24/7 Roadside Assistance (Subject to Confirmation)",
+  operatingHours: "Daily 8 AM–10 PM Central (Dispatch Subject to Confirmation)",
   businessModel: "Mobile Roadside Assistance & On-Location Commercial Repair",
   businessType: "Mobile Heavy-Duty Commercial Vehicle Repair",
   primarySlogan: "Keeping Your Truck on the Road",
@@ -168,8 +168,8 @@ export const HIGHWAY_CORRIDORS = [
 export const FAQS: FAQItem[] = [
   {
     id: "faq-1",
-    question: "Do you provide 24/7 roadside assistance?",
-    answer: "Yes, our mobile roadside assistance units are equipped and operated to support emergency commercial truck and trailer breakdowns around the clock across our North Texas service corridors. Call us directly at 469-929-4007 for real-time dispatch availability."
+    question: "What are your roadside assistance hours?",
+    answer: "Our mobile dispatch operates daily from 8 AM to 10 PM Central. Overnight dispatch is not available. Call us at 469-929-4007 during operating hours to confirm technician availability."
   },
   {
     id: "faq-2",
