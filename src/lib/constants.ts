@@ -1,6 +1,6 @@
 import { ServiceCategory, FAQItem, GalleryItem } from '@/types';
 
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://singhtruckrepairss.netlify.app").replace(/\/+$/, "");
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.singhtruckrepairs.com").replace(/\/+$/, "");
 
 export const BUSINESS_INFO = {
   name: "Singh Truck & Trailer Repair",
