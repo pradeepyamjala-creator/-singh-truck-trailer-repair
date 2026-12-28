@@ -32,11 +32,11 @@ export const metadata: Metadata = {
     google: 'Bt2_hejTKBYg6wGMoBo1LsvN1Eq0l7FbamTXbbNITnQ',
   },
   title: {
-    default: 'Singh Truck & Trailer Repair | 24/7 Mobile Roadside Assistance | Parker, TX',
+    default: 'Singh Truck & Trailer Repair | Mobile Roadside Assistance | Parker, TX',
     template: '%s | Singh Truck & Trailer Repair',
   },
   description:
-    '24/7 mobile commercial heavy-duty truck and trailer repair in the 30-mile Parker, TX service area. Roadside tire replacement, brake repairs, air leaks, airbags, and diesel jump-starts.',
+    'Mobile commercial heavy-duty truck and trailer repair in the 30-mile Parker, TX service area. Roadside tire replacement, brake repairs, air leaks, airbags, and diesel jump-starts.',
   keywords: [
     'truck roadside assistance near me',
     'mobile truck repair near me',
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
     apple: '/logo-badge.png',
   },
   openGraph: {
-    title: 'Singh Truck & Trailer Repair | 24/7 Mobile Roadside Assistance | Parker, TX',
+    title: 'Singh Truck & Trailer Repair | Mobile Roadside Assistance | Parker, TX',
     description:
       'Heavy-Duty Repairs. Wherever You Need Us. Emergency mobile roadside assistance for commercial semi-trucks and trailers in the 30-mile Parker, TX service area.',
     url: BUSINESS_INFO.url,
@@ -87,7 +87,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Singh Truck & Trailer Repair | 24/7 Mobile Roadside Assistance | Parker, TX',
+    title: 'Singh Truck & Trailer Repair | Mobile Roadside Assistance | Parker, TX',
     description:
       'Commercial heavy-duty truck and trailer mobile roadside assistance in the 30-mile Parker, TX service area.',
     images: ['/logo-badge.png'],
@@ -121,6 +121,7 @@ export default function RootLayout({
     url: BUSINESS_INFO.url,
     description: BUSINESS_INFO.introText,
     email: BUSINESS_INFO.email,
+    openingHours: 'Mo-Su 08:00-22:00',
     areaServed: { 
       '@type': 'Place',
       name: '30-mile mobile service radius around Parker, Texas 75002',
