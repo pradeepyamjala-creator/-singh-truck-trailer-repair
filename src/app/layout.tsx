@@ -162,6 +162,14 @@ export default function RootLayout({
             description: 'Class 8 commercial truck jump-starts, battery and alternator replacement.',
           },
         },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Mobile Roadside Assistance',
+            description: 'On-location commercial truck and trailer repairs within 30 miles of Parker, Texas, subject to dispatch availability.',
+          },
+        },
       ],
     },
   };
@@ -171,6 +179,7 @@ export default function RootLayout({
       <head>
         <script id="google-tag-manager" dangerouslySetInnerHTML={{ __html: `
           (function(w,d,s,l,i){
+            if (!['www.singhtruckrepairs.com','singhtruckrepairs.com'].includes(w.location.hostname)) return;
             if (/^\\/admin(?:\\/|$)/.test(w.location.pathname)) return;
             w[l]=w[l]||[];
             function gtag(){w[l].push(arguments);}
