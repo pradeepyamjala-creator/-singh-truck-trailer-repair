@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { BUSINESS_INFO, SERVICE_OPTIONS } from '@/lib/constants';
 import { submitRoadsideRequest } from '@/lib/supabase';
+import { trackAnalyticsEvent } from '@/lib/analytics';
 
 function RoadsideAssistanceForm() {
   const searchParams = useSearchParams();
@@ -114,6 +115,7 @@ function RoadsideAssistanceForm() {
     setSubmitting(false);
 
     if (result.success && result.id) {
+      trackAnalyticsEvent('roadside_request');
       setSubmittedId(result.id);
       setNotificationAccepted(result.notificationAccepted);
       window.scrollTo({ top: 0, behavior: 'smooth' });
