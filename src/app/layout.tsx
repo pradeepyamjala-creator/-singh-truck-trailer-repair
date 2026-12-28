@@ -28,11 +28,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(BUSINESS_INFO.url),
   title: {
-    default: 'Singh Truck & Trailer Repair | 24/7 Mobile Roadside Assistance Dallas-Fort Worth',
+    default: 'Singh Truck & Trailer Repair | 24/7 Mobile Roadside Assistance | Parker, TX',
     template: '%s | Singh Truck & Trailer Repair',
   },
   description:
-    '24/7 mobile commercial heavy-duty truck and trailer repair in Dallas–Fort Worth and North Texas. Roadside tire replacement, brake repairs, air leaks, airbags, and diesel jump-starts.',
+    '24/7 mobile commercial heavy-duty truck and trailer repair in the 30-mile Parker, TX service area. Roadside tire replacement, brake repairs, air leaks, airbags, and diesel jump-starts.',
   keywords: [
     'truck roadside assistance near me',
     'mobile truck repair near me',
@@ -47,8 +47,8 @@ export const metadata: Metadata = {
     'truck brake repair',
     'mobile truck mechanic',
     'truck roadside assistance Dallas',
-    'truck repair Denton TX',
-    'mobile truck repair Fort Worth',
+    'truck repair Allen TX',
+    'mobile truck repair Parker TX',
     'semi-truck roadside assistance DFW'
   ],
   authors: [{ name: BUSINESS_INFO.name }],
@@ -65,9 +65,9 @@ export const metadata: Metadata = {
     apple: '/logo-badge.png',
   },
   openGraph: {
-    title: 'Singh Truck & Trailer Repair | 24/7 Mobile Roadside Assistance DFW',
+    title: 'Singh Truck & Trailer Repair | 24/7 Mobile Roadside Assistance | Parker, TX',
     description:
-      'Heavy-Duty Repairs. Wherever You Need Us. Emergency mobile roadside assistance for commercial semi-trucks and trailers in Dallas-Fort Worth.',
+      'Heavy-Duty Repairs. Wherever You Need Us. Emergency mobile roadside assistance for commercial semi-trucks and trailers in the 30-mile Parker, TX service area.',
     url: BUSINESS_INFO.url,
     siteName: BUSINESS_INFO.name,
     images: [
@@ -83,9 +83,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Singh Truck & Trailer Repair | 24/7 Mobile Roadside Assistance DFW',
+    title: 'Singh Truck & Trailer Repair | 24/7 Mobile Roadside Assistance | Parker, TX',
     description:
-      'Commercial heavy-duty truck and trailer mobile roadside assistance in Dallas-Fort Worth and North Texas.',
+      'Commercial heavy-duty truck and trailer mobile roadside assistance in the 30-mile Parker, TX service area.',
     images: ['/logo-badge.png'],
   },
   robots: {
@@ -116,16 +116,12 @@ export default function RootLayout({
     telephone: BUSINESS_INFO.phoneRaw,
     url: BUSINESS_INFO.url,
     description: BUSINESS_INFO.introText,
-    areaServed: [
-      {
-        '@type': 'AdministrativeArea',
-        name: 'Dallas-Fort Worth Metroplex',
-      },
-      {
-        '@type': 'AdministrativeArea',
-        name: 'North Texas',
-      },
-    ],
+    email: BUSINESS_INFO.email,
+    areaServed: { 
+      '@type': 'Place',
+      name: '30-mile mobile service radius around Parker, Texas 75002',
+      address: { '@type': 'PostalAddress', addressLocality: 'Parker', addressRegion: 'TX', postalCode: '75002', addressCountry: 'US' }
+    },
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Commercial Truck & Trailer Roadside Services',
