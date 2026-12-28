@@ -27,6 +27,9 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(BUSINESS_INFO.url),
+  verification: {
+    google: 'Bt2_hejTKBYg6wGMoBo1LsvN1Eq0l7FbamTXbbNITnQ',
+  },
   title: {
     default: 'Singh Truck & Trailer Repair | 24/7 Mobile Roadside Assistance | Parker, TX',
     template: '%s | Singh Truck & Trailer Repair',
