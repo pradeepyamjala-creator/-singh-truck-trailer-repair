@@ -3,6 +3,7 @@ export type CustomerAnalyticsEvent = 'click_to_call' | 'click_to_text' | 'click_
 const PUBLIC_PATHS = new Set(['/', '/services', '/roadside-assistance', '/service-areas', '/fleet-services', '/about', '/gallery', '/faqs', '/contact', '/privacy-policy', '/terms-and-conditions', '/service-disclaimer']);
 export function trackAnalyticsEvent(event: CustomerAnalyticsEvent) {
   if (typeof window === 'undefined') return;
+  if (!['www.singhtruckrepairs.com', 'singhtruckrepairs.com'].includes(window.location.hostname)) return;
   const path = window.location.pathname.replace(/\/$/, '') || '/';
   if (!PUBLIC_PATHS.has(path)) return;
   try {
