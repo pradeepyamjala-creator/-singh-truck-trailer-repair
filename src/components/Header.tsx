@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Phone, Menu, X, MapPin } from 'lucide-react';
+import { Phone, Menu, X, MapPin, MessageSquare } from 'lucide-react';
 import { BUSINESS_INFO } from '@/lib/constants';
 
 const NAV_LINKS = [
@@ -31,7 +31,7 @@ export default function Header() {
       <div className="bg-brand-navyLight border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center gap-3 py-2 text-xs">
           <span className="text-amber-300 font-semibold">24/7 Roadside Assistance</span>
-          <span className="hidden sm:flex items-center gap-1 text-slate-300"><MapPin className="w-3.5 h-3.5" /> Dallas–Fort Worth &amp; North Texas</span>
+          <span className="hidden sm:flex items-center gap-1 text-slate-300"><MapPin className="w-3.5 h-3.5" /> 30-mile radius of Parker, TX</span>
         </div>
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[74px] flex items-center justify-between gap-3">
@@ -53,6 +53,7 @@ export default function Header() {
           <a href={`tel:${BUSINESS_INFO.phoneRaw}`} className="inline-flex items-center gap-2 justify-center bg-brand-red hover:bg-brand-redHover rounded-lg px-3 py-3 sm:px-4 font-bold text-white whitespace-nowrap" aria-label={`Call dispatch at ${BUSINESS_INFO.phoneDisplay}`}>
             <Phone className="w-5 h-5 shrink-0" /><span className="hidden sm:inline">{BUSINESS_INFO.phoneDisplay}</span>
           </a>
+          <a href={`sms:${BUSINESS_INFO.smsRaw}`} aria-label="Text dispatch" className="hidden lg:inline-flex items-center justify-center gap-2 rounded-lg border border-amber-400/60 text-amber-300 px-3 py-3 font-bold"><MessageSquare className="w-5 h-5" /><span>Text</span></a>
           <button type="button" onClick={() => setOpen(!open)} className="xl:hidden border border-white/20 p-2.5 rounded-lg" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="mobile-nav">{open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}</button>
         </div>
       </div>
