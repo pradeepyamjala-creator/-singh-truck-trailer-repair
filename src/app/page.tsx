@@ -1,4 +1,7 @@
 import React from 'react';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -38,142 +41,62 @@ export default function HomePage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-slate-50 text-slate-900">
-      {/* 1. HERO SECTION */}
-      <section className="relative min-h-[82vh] flex items-center justify-center overflow-hidden bg-brand-navy">
-        {/* Background Image with Controlled Dark Overlay */}
-        <div className="absolute inset-0 z-0">
+      {/* Hero: direct call first, online requests second */}
+      <section className="relative overflow-hidden bg-brand-navy text-white">
+        <div className="absolute inset-0">
           <Image
-            src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=2000&q=85"
-            alt="Heavy-Duty Commercial Semi-Truck Roadside Repair Service"
+            src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=2000&q=85"
+            alt="Commercial semi-truck on the road"
             fill
             priority
-            className="object-cover object-center brightness-40"
+            sizes="100vw"
+            className="object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/85 to-brand-navy/70" />
+          <div className="absolute inset-0 bg-gradient-to-r from-brand-navy via-brand-navy/90 to-brand-navy/65" />
         </div>
-
-        {/* Hero Content */}
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center md:text-left flex flex-col md:flex-row items-center justify-between gap-10">
-          <div className="max-w-3xl space-y-5">
-            {/* Urgent Badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-navyLight border border-amber-400/60 text-white text-xs sm:text-sm font-bold tracking-wide shadow-md">
-              <span className="w-2.5 h-2.5 rounded-full bg-brand-red animate-ping" />
-              <span className="text-amber-400">NORTH TEXAS ROADSIDE DISPATCH</span>
-              <span className="text-slate-300">&bull; DFW &amp; SURROUNDING CORRIDORS</span>
+        <div className="relative max-w-7xl w-full mx-auto px-5 sm:px-8 lg:px-10 py-12 sm:py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_330px] items-center gap-8 lg:gap-12">
+          <div className="min-w-0 space-y-5">
+            <div className="inline-flex items-center gap-2 text-sm font-semibold text-amber-300">
+              <MapPin className="w-4 h-4 shrink-0" /> Dallas–Fort Worth • North Texas
             </div>
-
-            {/* Main Headline */}
-            <h1 className="font-heading font-black text-4xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-[1.08] uppercase">
-              24/7 HEAVY-DUTY TRUCK &amp; TRAILER{' '}
-              <span className="text-amber-400 underline decoration-brand-red decoration-4 underline-offset-8">
-                ROADSIDE ASSISTANCE
-              </span>
+            <h1 className="font-heading font-black text-[2.5rem] sm:text-5xl lg:text-6xl xl:text-7xl uppercase leading-[1.06] tracking-tight">
+              Mobile Truck &amp; Trailer <span className="block text-amber-400">Roadside Repair</span>
             </h1>
-
-            {/* Supporting Text */}
-            <p className="text-base sm:text-lg lg:text-xl text-slate-100 font-normal leading-relaxed max-w-2xl">
-              Breakdowns don&apos;t follow a schedule. Singh Truck &amp; Trailer Repair provides mobile repair and roadside assistance for commercial trucks, semi-trucks, and trailers.
+            <p className="max-w-2xl text-base sm:text-lg leading-relaxed text-slate-100">
+              Heavy-duty repair for semi-trucks, trailers and commercial fleets. Call for 24/7 roadside assistance and confirm technician availability before dispatch.
             </p>
-
-            {/* CTAs */}
-            <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 justify-center md:justify-start">
-              <a
-                href={`tel:${BUSINESS_INFO.phoneRaw}`}
-                className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-brand-red hover:bg-brand-redHover text-white font-heading font-black text-lg tracking-wider uppercase transition-all shadow-xl glow-red active:scale-95"
-              >
-                <Phone className="w-6 h-6 animate-pulse" />
-                <span>CALL NOW: {BUSINESS_INFO.phoneDisplay}</span>
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 pt-2">
+              <a href={`tel:${BUSINESS_INFO.phoneRaw}`} className="inline-flex items-center justify-center gap-3 rounded-lg bg-brand-red hover:bg-brand-redHover text-white font-bold px-6 py-4 text-lg shadow-lg">
+                <Phone className="w-5 h-5 shrink-0" /> <span className="whitespace-nowrap">{BUSINESS_INFO.phoneDisplay}</span>
               </a>
-
-              <Link
-                href="/roadside-assistance"
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-white hover:bg-slate-100 text-slate-900 border-2 border-amber-400 font-heading font-bold text-base tracking-wide uppercase transition-all shadow-lg active:scale-95"
-              >
-                <Wrench className="w-5 h-5 text-brand-red" />
-                <span>REQUEST ROADSIDE ASSISTANCE</span>
+              <Link href="/roadside-assistance" className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/70 bg-brand-navy/70 hover:bg-brand-navy text-white px-6 py-4 font-bold">
+                Request service <ArrowRight className="w-4 h-4 shrink-0" />
               </Link>
             </div>
-
-            {/* Direct Line */}
-            <p className="text-xs text-slate-300 pt-1">
-              Direct Dispatch Hotline: <a href={`tel:${BUSINESS_INFO.phoneRaw}`} className="text-amber-400 font-bold underline">{BUSINESS_INFO.phoneDisplay}</a> &bull; Click to Call 24/7
-            </p>
+            <p className="text-sm text-slate-300">Tires • Brakes • Air leaks • Jump-starts • Mobile repair</p>
           </div>
-
-          {/* Quick Emergency Dispatch Card */}
-          <div className="w-full md:w-[380px] shrink-0 bg-white border-2 border-slate-200 rounded-2xl p-6 shadow-2xl space-y-4 text-slate-900">
-            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-              <div className="flex items-center gap-2">
-                <AlertTriangle className="w-5 h-5 text-brand-red animate-bounce" />
-                <h3 className="font-heading font-black text-lg text-slate-900 uppercase tracking-wider">
-                  RAPID DISPATCH
-                </h3>
-              </div>
-              <span className="text-[11px] font-mono uppercase bg-red-100 text-brand-red border border-red-200 px-2 py-0.5 rounded font-bold">
-                100% Mobile
-              </span>
+          <aside className="rounded-2xl border border-white/20 bg-brand-navy/95 p-6 shadow-xl space-y-4">
+            <div className="flex items-center gap-3">
+              <AlertTriangle className="w-6 h-6 text-amber-400 shrink-0" />
+              <h2 className="text-2xl font-heading font-bold uppercase">Truck broken down?</h2>
             </div>
-
-            <p className="text-xs text-slate-600 leading-relaxed font-medium">
-              Disabled on I-35, I-20, I-30, I-45 or at a logistics dock? Get commercial roadside help sent to your exact location.
-            </p>
-
-            <div className="space-y-2.5 text-xs font-semibold text-slate-800">
-              <div className="flex items-center gap-2.5 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>No Towing Needed &mdash; We Fix It On-Site</span>
-              </div>
-              <div className="flex items-center gap-2.5 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Class 7 &amp; 8 Semi-Tractor &amp; Trailer Units</span>
-              </div>
-              <div className="flex items-center gap-2.5 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Heavy-Duty Tires, Brakes &amp; Air Lines</span>
-              </div>
-            </div>
-
-            <div className="pt-2">
-              <a
-                href={`tel:${BUSINESS_INFO.phoneRaw}`}
-                className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-brand-red hover:bg-brand-redHover text-white font-bold text-sm uppercase tracking-wider shadow-md transition-all"
-              >
-                <Phone className="w-4 h-4" />
-                Speak to Dispatch Now
-              </a>
-            </div>
-          </div>
+            <p className="text-sm text-slate-200">For faster assistance, have these details ready when you call:</p>
+            <ul className="space-y-3 text-sm text-white">
+              {[ 'Highway, exit, or GPS location', 'Truck or trailer make and unit', 'Breakdown symptoms or tire size' ].map(item => (
+                <li key={item} className="flex gap-3 items-start"><CheckCircle2 className="w-5 h-5 text-amber-400 shrink-0" /><span>{item}</span></li>
+              ))}
+            </ul>
+            <p className="text-xs text-slate-300 border-t border-white/15 pt-4">Service availability and arrival time are confirmed by dispatch.</p>
+          </aside>
         </div>
-
-        {/* Trust Badges Strip */}
-        <div className="relative z-10 w-full border-t border-brand-navyBorder bg-brand-navyLight/95 py-4">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-              <div className="flex flex-col items-center justify-center p-2">
-                <span className="font-heading font-black text-white text-sm sm:text-base tracking-wide uppercase">
-                  Mobile Roadside Service
-                </span>
-                <span className="text-xs text-slate-300">We Come Directly to You</span>
+        <div className="relative border-t border-white/15 bg-brand-navyLight/95">
+          <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 px-5 py-5 sm:px-8">
+            {[['Mobile roadside service','Repairs at your location'],['Heavy-duty equipment','Class 7 & 8 trucks'],['Truck & trailer repair','Tires, brakes, air & electrical'],['Commercial fleets','Owner-operators and dispatchers']].map(([title, detail]) => (
+              <div key={title} className="text-center md:text-left">
+                <p className="font-heading text-base uppercase text-white font-bold">{title}</p>
+                <p className="text-xs mt-1 text-slate-300">{detail}</p>
               </div>
-              <div className="flex flex-col items-center justify-center p-2">
-                <span className="font-heading font-black text-white text-sm sm:text-base tracking-wide uppercase">
-                  Heavy-Duty Specialists
-                </span>
-                <span className="text-xs text-slate-300">Class 7 &amp; Class 8 Equipment</span>
-              </div>
-              <div className="flex flex-col items-center justify-center p-2">
-                <span className="font-heading font-black text-white text-sm sm:text-base tracking-wide uppercase">
-                  Truck &amp; Trailer Repairs
-                </span>
-                <span className="text-xs text-slate-300">Tires, Brakes, Air &amp; Electrical</span>
-              </div>
-              <div className="flex flex-col items-center justify-center p-2">
-                <span className="font-heading font-black text-white text-sm sm:text-base tracking-wide uppercase">
-                  Owner-Operator &amp; Fleets
-                </span>
-                <span className="text-xs text-slate-300">Dedicated Downtime Reduction</span>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -190,7 +113,7 @@ export default function HomePage() {
                 OUR MOBILE REPAIR SERVICES
               </h2>
               <p className="text-base text-slate-600 max-w-2xl mt-2">
-                Specialized heavy-duty repairs performed directly at your breakdown location without expensive towing.
+                Mobile repairs at your breakdown location when the issue can be safely resolved on site.
               </p>
             </div>
 
@@ -276,7 +199,7 @@ export default function HomePage() {
                   NEED IMMEDIATE HELP?
                 </h3>
                 <p className="text-sm text-slate-200 leading-relaxed">
-                  Submit an instant roadside service request with GPS coordinates or call our direct dispatcher hotline.
+                  Call dispatch for urgent help, or submit a roadside service request with GPS coordinates.
                 </p>
               </div>
 
@@ -325,7 +248,7 @@ export default function HomePage() {
                 100% Mobile Repair Service
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed font-medium">
-                No customer-facing shop wait times. We deploy mobile service units directly to your highway shoulder, yard, or freight terminal.
+                We provide mobile service at safe roadside locations, yards, and freight terminals, subject to technician availability.
               </p>
             </div>
 
@@ -349,7 +272,7 @@ export default function HomePage() {
                 Roadside Breakdown Assistance
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed font-medium">
-                Emergency support when and where you break down. We carry heavy-duty replacement tires, air lines, brake chambers, and electrical starters.
+                Emergency support when and where you break down. Call to confirm the tools, replacement parts, and service availability needed for your repair.
               </p>
             </div>
 
@@ -361,7 +284,7 @@ export default function HomePage() {
                 Convenient On-Location Service
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed font-medium">
-                Save the huge expense of heavy-duty commercial towing. Most common roadside issues can be resolved right where the truck is safely parked.
+                On-site repair may avoid a tow when your truck or trailer can be repaired safely at its location.
               </p>
             </div>
 
