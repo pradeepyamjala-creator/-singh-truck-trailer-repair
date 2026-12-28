@@ -70,7 +70,16 @@ export default function PrivacyPolicyPage() {
 
           <section className="space-y-2">
             <h2 className="font-heading font-black text-xl text-slate-900 uppercase tracking-wider">
-              5. Contact Us Regarding Privacy
+              5. Website Analytics
+            </h2>
+            <p>
+              We use Google Tag Manager and may use Google Analytics to understand public page visits, contact-button clicks and successful inquiry submissions. Our custom analytics events contain the public page path and event name, not submitted names, phone numbers, email addresses, GPS coordinates or request details. Google Analytics may use cookies and process browser and device information. You can manage cookies in your browser or use Google’s Analytics opt-out tools. Advertising personalization is not enabled by our website integration.
+            </p>
+          </section>
+
+          <section className="space-y-2">
+            <h2 className="font-heading font-black text-xl text-slate-900 uppercase tracking-wider">
+              6. Contact Us Regarding Privacy
             </h2>
             <p>
               If you have any questions about this Privacy Policy or wish to have your submitted contact records updated, please reach out to us at {BUSINESS_INFO.phoneDisplay}.
