@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { BUSINESS_INFO } from '@/lib/constants';
 import { submitContactMessage } from '@/lib/supabase';
+import { trackAnalyticsEvent } from '@/lib/analytics';
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -51,6 +52,8 @@ export default function ContactPage() {
     setSubmitting(false);
 
     if (res.success) {
+      const isChange = /^Change request [a-f0-9-]{36}/i.test(formData.subject) || /^[a-f0-9-]{36}$/i.test(new URLSearchParams(window.location.search).get('reference') || '');
+      trackAnalyticsEvent(isChange ? 'request_change' : 'contact_inquiry');
       setSubmitted(true);
       setNotificationAccepted(res.notificationAccepted);
       setFormData({ name: '', phone: '', email: '', subject: '', message: '' });
