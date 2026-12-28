@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import {
   Phone,
+  MessageSquare,
   Wrench,
   Disc,
   ShieldAlert,
@@ -17,9 +18,9 @@ import {
 import { BUSINESS_INFO, CONFIRMED_SERVICES } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Our Services | Commercial Truck & Trailer Repairs DFW',
+  title: 'Our Services | Commercial Truck & Trailer Repairs | Parker, TX',
   description:
-    'Confirmed mobile roadside repair services for commercial semi-trucks and trailers in Dallas-Fort Worth: roadside tire replacement, brake repairs, air leaks, air bags, alternators, and jump-starts.',
+    'Confirmed mobile roadside repair services for commercial semi-trucks and trailers in the 30-mile Parker, Texas service area: roadside tire replacement, brake repairs, air leaks, air bags, alternators, and jump-starts.',
 };
 
 export default function ServicesPage() {
@@ -52,7 +53,7 @@ export default function ServicesPage() {
               HEAVY-DUTY TRUCK &amp; TRAILER REPAIR SERVICES
             </h1>
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-              We provide dedicated on-location mobile mechanical repairs for commercial Class 7 and Class 8 tractors, dry vans, reefers, and flatbeds across North Texas.
+              We provide dedicated on-location mobile mechanical repairs for commercial Class 7 and Class 8 tractors, dry vans, reefers, and flatbeds within a 30-mile radius of Parker, TX. Service photos are illustrative.
             </p>
           </div>
         </div>
@@ -72,8 +73,9 @@ export default function ServicesPage() {
             <div className="w-full lg:w-1/2 relative h-72 sm:h-96 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 shadow-inner">
               <Image
                 src={service.image}
-                alt={service.title}
+                alt={`Illustrative photo of ${service.title.toLowerCase()}`}
                 fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover"
               />
               <div className="absolute top-4 left-4 p-3 rounded-xl bg-white/95 backdrop-blur-sm border border-slate-200 shadow-md">
@@ -139,6 +141,7 @@ export default function ServicesPage() {
                   <span>Call {BUSINESS_INFO.phoneDisplay}</span>
                 </a>
 
+                <a href={`sms:${BUSINESS_INFO.smsRaw}`} className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-300 text-slate-800 font-bold text-xs uppercase tracking-wider"><MessageSquare className="w-4 h-4" /> Text Dispatch</a>
                 <Link
                   href={`/roadside-assistance?service=${encodeURIComponent(service.title)}`}
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-brand-navy hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider transition-all shadow"
