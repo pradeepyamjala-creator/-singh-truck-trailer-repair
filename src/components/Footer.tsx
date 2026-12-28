@@ -208,9 +208,9 @@ export default function Footer() {
               Service Disclaimer
             </Link>
             <span>&bull;</span>
-            <Link href="/admin" className="text-amber-400 hover:text-white transition-colors font-bold">
+            <a href="/admin" className="text-amber-400 hover:text-white transition-colors font-bold">
               Admin Login
-            </Link>
+            </a>
           </div>
         </div>
       </div>
