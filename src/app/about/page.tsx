@@ -13,7 +13,8 @@ import {
 import { BUSINESS_INFO } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'About Us | Singh Truck & Trailer Repair',
+  title: 'About Us',
+  alternates: { canonical: '/about' },
   description:
     'Learn about Singh Truck & Trailer Repair: mobile roadside assistance and heavy-duty commercial truck and trailer repair within 30 miles of Parker, Texas.',
 };
